@@ -1,0 +1,834 @@
+// ============================================================
+// Variables
+// ============================================================
+$gold:          #c8a84b;
+$gold-light:    #e0c06a;
+$dark:          #0e0e0e;
+$dark-2:        #161616;
+$dark-3:        #1e1e1e;
+$footer-bg:     #080808;
+$text:          #e8e8e8;
+$text-muted:    #888;
+$green:  #0ECD00;
+
+$font-serif:    'Noto Serif JP', serif;
+$font-sans:     'Noto Sans JP', sans-serif;
+
+$container:     1100px;
+$header-h:      64px;
+$bp:            900px;
+
+// ============================================================
+// Mixins
+// ============================================================
+@mixin diamond($size, $color) {
+  width: $size;
+  height: $size;
+  background: $color;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+@mixin stripe($angle: 45deg, $gap: 20px) {
+  background: repeating-linear-gradient(
+    $angle,
+    transparent,
+    transparent $gap,
+    rgba($gold, 0.04) $gap,
+    rgba($gold, 0.04) $gap * 2
+  );
+}
+
+@mixin section-padding {
+  padding: 100px 40px;
+
+  @media (max-width: $bp) { padding: 70px 20px; }
+}
+
+// ============================================================
+// Animations
+// ============================================================
+@keyframes scrollLine {
+  0%       { left: -100%; }
+  100%     { left: 100%; }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0; }
+  50%       { opacity: 1; }
+}
+
+// ============================================================
+// Base
+// ============================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: $dark;
+  color: $text;
+  font-family: $font-sans;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+// ============================================================
+// Utilities
+// ============================================================
+.container {
+  max-width: $container;
+  margin: 0 auto;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: $gold;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+
+  &::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: $gold;
+  }
+}
+
+.section-title {
+  font-family: $font-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 900;
+  line-height: 1.2;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.gold-divider {
+  width: 40px;
+  height: 2px;
+  background: $gold;
+  margin-bottom: 40px;
+}
+
+// ============================================================
+// Logo
+// ============================================================
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+
+  &-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  &-text {
+    color: $text;
+    font-family: $font-serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+}
+
+// ============================================================
+// Header
+// ============================================================
+header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: $header-h;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba($gold, 0.2);
+
+  @media (max-width: $bp) { padding: 0 20px; }
+
+  nav {
+    display: flex;
+    gap: 32px;
+  
+    @media (max-width: $bp) { display: none; }
+
+    a {
+      color: $text;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+
+      &:hover { color: $gold; }
+    }
+  }
+}
+
+.header-contact {
+  background: $green;
+  color: #000;
+  padding: 8px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background 0.2s;
+
+  &:hover { background: $gold-light; }
+}
+
+// ============================================================
+// Hero
+// ============================================================
+.hero {
+  min-height: 100vh;
+  background: $dark;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: $header-h;
+  background-image: url('../img/hero-bg.png');
+  background-size: cover;
+  background-position: right center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      98deg,
+      #0a0a0a 0%,
+      #0a0a0a 38%,
+      rgba(10, 10, 10, 0.85) 50%,
+      rgba(10, 10, 10, 0.2) 65%,
+      transparent 75%   
+    );
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 40%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, $gold 30%, $gold 70%, transparent);
+    opacity: 0.3;
+  }
+
+  &-content {
+    position: relative;
+    z-index: 1;
+    padding: 0 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+
+    @media (max-width: $bp) { padding: 0 24px; }
+  }
+
+  &-sub {
+    color: $gold;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: $gold;
+    }
+  }
+  &-title {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &-company-name {
+    font-family: $font-serif;
+    font-size: clamp(250px, 8vw, 300px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 0 60px rgba($gold, 0.15);
+
+    span {
+      display: block;
+    }
+  }
+
+  &-tagline {
+    margin-top: 250px;
+    color: $text;
+    font-size: 32px;
+    font-style: italic;
+    letter-spacing: 0.2em;
+    padding-left: 16px;
+
+    rt {
+      font-size: 0.4em;
+      letter-spacing: 0.1em;
+      padding-left: 5px;
+      color: $text;
+    }
+  }
+
+  &-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: $text-muted;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+
+    @media (max-width: $bp) { left: 24px; }
+  }
+
+  &-scroll-line {
+    width: 60px;
+    height: 1px;
+    background: $text-muted;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: $gold;
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+  }
+}
+
+// ============================================================
+// News Ticker
+// ============================================================
+.news-ticker {
+  background: $dark-2;
+  border-top: 1px solid rgba($gold, 0.15);
+  border-bottom: 1px solid rgba($gold, 0.15);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.news-label {
+  background: $text;
+  color: #000;
+  padding: 3px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.news-items {
+  display: flex;
+  gap: 40px;
+  overflow: hidden;
+}
+
+.news-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  white-space: nowrap;
+  color: $text-muted;
+  font-size: 12px;
+
+  time {
+    color: $gold;
+    font-size: 11px;
+  }
+
+  a {
+    color: $text-muted;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover { color: $text; }
+  }
+}
+
+// ============================================================
+// About
+// ============================================================
+.about {
+  @include section-padding;
+  background: $dark-2;
+
+  &-blocks {
+    margin-top: 48px;
+  }
+
+  &-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 48px 0;
+    border-top: 1px solid rgba($gold, 0.15);
+
+    &:last-child {
+      border-bottom: 1px solid rgba($gold, 0.15);
+    }
+
+    @media (max-width: $bp) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 36px 0;
+    }
+    &-left {
+      width: 50%;
+      img {
+        width: 100px;
+        object-fit: cover;
+      }
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -40px;
+        width: 30px;
+        height: 1px;
+        background: $gold;
+
+        @media (max-width: $bp) { display: none; }
+      }
+    }
+
+    &-title {
+      font-family: $font-serif;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 900;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    &-right {
+      p {
+        color: $text-muted;
+        font-size: 13px;
+        line-height: 2;
+        margin-bottom: 20px;
+      }
+
+      &-img {
+        width: 300px;
+        object-fit: cover;
+        text-align: right;
+
+      }
+    }
+  }
+
+  &-btn {
+    display: inline-block;
+    border: 1px solid $gold;
+    color: $gold;
+    padding: 12px 32px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: all 0.2s;
+
+    &:hover {
+      background: $gold;
+      color: #000;
+    }
+  }
+}
+
+// ============================================================
+// Works
+// ============================================================
+.works {
+  @include section-padding;
+  background: $dark-3;
+
+  &-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+
+  &-all {
+    color: $gold;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    border-bottom: 1px solid $gold;
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 0.7; }
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+
+    @media (max-width: $bp) { grid-template-columns: 1fr 1fr; }
+  }
+}
+
+.work-card {
+  position: relative;
+  overflow: hidden;
+
+  &-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #111, #1a1508);
+    position: relative;
+    overflow: hidden;
+
+    &.v2 { background: linear-gradient(135deg, #111, #1a1208); }
+    &.v3 { background: linear-gradient(135deg, #111, #101518); }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba($gold, 0.08) 50%, transparent 100%);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        $gold 0px,
+        $gold 8px,
+        transparent 8px,
+        transparent 12px
+      );
+      transform: translateY(-50%);
+      opacity: 0.4;
+      border-radius: 2px;
+    }
+  }
+
+  &-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  }
+
+  &-title {
+    font-size: 12px;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  &-cat {
+    font-size: 10px;
+    color: $gold;
+    margin-top: 2px;
+  }
+}
+
+// ============================================================
+// Team
+// ============================================================
+.team {
+  background: $dark-2;
+  position: relative;
+  overflow: hidden;
+
+  &-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+
+    @media (max-width: $bp) { grid-template-columns: 1fr; }
+  }
+
+  &-img {
+    position: relative;
+    overflow: hidden;
+  }
+
+  &-img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    background: linear-gradient(135deg, #111, #1a1a18);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        30deg,
+        transparent,
+        transparent 25px,
+        rgba($gold, 0.03) 25px,
+        rgba($gold, 0.03) 50px
+      );
+    }
+
+    @media (max-width: $bp) { min-height: 280px; }
+  }
+
+  &-figure-icon {
+    font-size: 80px;
+    opacity: 0.15;
+  }
+
+  &-text {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .section-title {
+      font-size: clamp(20px, 2.5vw, 30px);
+      line-height: 1.5;
+    }
+
+    p {
+      color: $text-muted;
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: $bp) { padding: 40px 24px; }
+  }
+
+  &-btn {
+    display: inline-block;
+    background: $gold;
+    color: #000;
+    padding: 14px 36px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    align-self: flex-start;
+    transition: background 0.2s;
+
+    &:hover { background: $gold-light; }
+  }
+}
+
+// ============================================================
+// Contact
+// ============================================================
+.contact {
+  background: $dark;
+  text-align: center;
+  padding: 120px 40px;
+
+  .section-label {
+    justify-content: center;
+
+    &::before { display: none; }
+  }
+
+  &-title {
+    font-family: $font-serif;
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  &-sub {
+    color: $text-muted;
+    font-size: 13px;
+    margin-bottom: 48px;
+    padding-left: 10px;
+  }
+
+  &-btn {
+    display: inline-block;
+    background: $gold;
+    color: #000;
+    padding: 18px 56px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(#fff, 0.15);
+      transition: left 0.3s;
+    }
+
+    &:hover {
+      background: $gold-light;
+
+      &::before { left: 100%; }
+    }
+  }
+
+  &-tel {
+    margin-top: 32px;
+    color: $text-muted;
+    font-size: 12px;
+
+    a {
+      display: block;
+      margin-top: 4px;
+      color: $text;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+  }
+}
+
+// ============================================================
+// Footer
+// ============================================================
+footer {
+  background: $footer-bg;
+  border-top: 1px solid rgba($gold, 0.15);
+  padding: 48px 40px 24px;
+}
+
+.footer-inner {
+  max-width: $container;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 60px;
+  align-items: start;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(#fff, 0.06);
+
+  @media (max-width: $bp) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.footer-logo {
+  &-sub {
+    display: block;
+    margin-top: 8px;
+    margin-left: 46px;
+    font-family: $font-sans;
+    font-size: 11px;
+    color: #555;
+  }
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-top: 4px;
+
+  a {
+    color: $text-muted;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+
+    &:hover { color: $gold; }
+  }
+}
+
+.footer-address {
+  color: $text-muted;
+  font-size: 11px;
+  line-height: 2;
+  text-align: right;
+
+  @media (max-width: $bp) { text-align: left; }
+}
+
+.footer-bottom {
+  max-width: $container;
+  margin: 0 auto;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copy {
+  color: #444;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.footer-policy {
+  a {
+    color: #444;
+    font-size: 10px;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+
+    &:hover { color: $text-muted; }
+  }
+}
