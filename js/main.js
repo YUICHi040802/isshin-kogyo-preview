@@ -61,6 +61,90 @@
     reduceMotionQuery.addEventListener('change', applyMotionMode);
   })();
 
+  /* ===== アニメーションの準備 =====
+     見出しを1文字ずつに分けたり、写真に緑のバーを入れたりして、
+     「隠してから出す」ための印（クラス）を付ける。
+     印が付くのはこの処理が動いたときだけなので、JSが止まっても内容は消えない。
+     「動きを減らす」設定の人には何もしない。 */
+  var canAnimate = !reduceMotionQuery.matches;
+
+  function splitChars(el) {
+    if (el.dataset.split) return;
+    el.dataset.split = '1';
+    var index = 0;
+    // 読み上げソフト向けに、元の文章をまとめて1つ残しておく
+    var label = document.createElement('span');
+    label.className = 'sr-only';
+    label.textContent = el.textContent.replace(/\s+/g, ' ').trim();
+
+    (function walk(node) {
+      Array.from(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var text = child.textContent.replace(/\s+/g, ' ');
+          if (!text.trim()) return;
+          var frag = document.createDocumentFragment();
+          Array.from(text).forEach(function (ch) {
+            if (ch === ' ') {
+              frag.appendChild(document.createTextNode(' '));
+              return;
+            }
+            var s = document.createElement('span');
+            s.className = 'char';
+            s.setAttribute('aria-hidden', 'true');
+            s.style.setProperty('--ci', index++);
+            s.textContent = ch;
+            frag.appendChild(s);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR' && child.tagName !== 'RUBY') {
+          walk(child);
+        }
+      });
+    })(el);
+    el.appendChild(label);
+  }
+
+  if (canAnimate) {
+    // ファーストビューの大きな見出し：読み込んですぐ1文字ずつ現れる
+    document.querySelectorAll('.hero-company-name, .page-hero-title, .hero-heading').forEach(function (el) {
+      splitChars(el);
+      el.classList.add('is-split');
+    });
+
+    // 各セクションの見出し：スクロールで1文字ずつ現れる
+    document.querySelectorAll(
+      '.section-title, .contact-title, .message-heading, .service-detail-title,' +
+      '.feature-left-text h2, .strengths-left h2, .job-left h3'
+    ).forEach(function (el) {
+      splitChars(el);
+      el.classList.add('anim-chars');
+    });
+
+    // 写真：緑のバーが横切って現れる
+    document.querySelectorAll(
+      '.work-card, .service-detail-img, .feature-left, .job-right,' +
+      '.team-img-placeholder, .strengths-right, .map-placeholder'
+    ).forEach(function (el) {
+      var bar = document.createElement('span');
+      bar.className = 'mask-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      el.appendChild(bar);
+      el.classList.add('anim-mask');
+    });
+
+    // リスト・表・フォーム：上から順番に現れる
+    document.querySelectorAll(
+      '.service-list, .flow-steps, .info-table tbody, .history-list, .faq,' +
+      '.schedule-items, .strengths-tags, .contact-form, .news-items'
+    ).forEach(function (el) {
+      Array.from(el.children).forEach(function (child, i) {
+        child.classList.add('stagger-item');
+        child.style.setProperty('--si', i);
+      });
+      el.classList.add('anim-stagger');
+    });
+  }
+
   /* ===== SCROLL REVEAL =====
      IntersectionObserver was tried first here, but it proved unreliable
      in testing: its callback sometimes never fires at all after a scroll,
@@ -72,7 +156,7 @@
      applied from the element's actual, current rect, not from an
      observer callback that may or may not run. */
   (function () {
-    const targets = Array.from(document.querySelectorAll('.reveal, .weld-seam'));
+    const targets = Array.from(document.querySelectorAll('.reveal, .weld-seam, .anim-chars, .anim-mask, .anim-stagger'));
     if (!targets.length) return;
 
     if (reduceMotionQuery.matches) {
@@ -108,6 +192,74 @@
     // a scroll or resize event. A slow poll catches those too, and it
     // clears itself the moment nothing is left pending.
     const safety = setInterval(check, 1000);
+  })();
+
+  /* ===== スクロールに合わせた動き（全ページ共通） =====
+     - ヘッダー：下に読み進めると隠れ、上に戻すと出てくる
+     - 読んだ量を示す緑の線
+     - 写真や背景が少しずれて動く（奥行きを出す） */
+  (function () {
+    const header = document.querySelector('.site-header');
+    let bar = null;
+    if (header) {
+      const progress = document.createElement('div');
+      progress.className = 'scroll-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      bar = document.createElement('span');
+      progress.appendChild(bar);
+      header.appendChild(progress);
+      // キーボードで操作している人のために、ヘッダー内に移動したら必ず表示する
+      header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
+    }
+
+    const parallaxImgs = canAnimate
+      ? Array.from(document.querySelectorAll('.service-detail-img img, .feature-left img'))
+      : [];
+    const pageHero = canAnimate ? document.querySelector('.page-hero') : null;
+
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function frame() {
+      ticking = false;
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
+
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+
+      if (header && canAnimate && !header.classList.contains('is-open')) {
+        if (y <= 240) {
+          header.classList.remove('is-hidden');
+          lastY = y;
+        } else if (Math.abs(y - lastY) > 6) {
+          header.classList.toggle('is-hidden', y > lastY);
+          lastY = y;
+        }
+      }
+
+      parallaxImgs.forEach(function (img) {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const offset = (r.top + r.height / 2 - vh / 2) * -0.08;
+        img.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0) scale(1.15)';
+      });
+
+      if (pageHero && y < vh * 1.2) {
+        pageHero.style.backgroundPositionY = 'calc(50% + ' + (y * 0.35).toFixed(1) + 'px)';
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(frame);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    frame();
   })();
 
   /* ===== スマホ用メニュー（全ページ共通） ===== */

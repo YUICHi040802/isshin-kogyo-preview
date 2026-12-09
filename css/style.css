@@ -80,7 +80,9 @@ button:focus-visible {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
   }
   .reveal {
     opacity: 1 !important;
@@ -2159,4 +2161,275 @@ body.menu-open {
 }
 .footer-address a:hover {
   color: #0ECD00;
+}
+
+/* ==========================================================
+   ===== アニメーション（全ページ共通） =====
+   考え方：
+   - 隠してから出す演出は、main.js が印（クラス）を付けた要素にだけ効く。
+     JSが動かなかったときは、すべて普通に表示されたままになる。
+   - 「動きを減らす」設定の人には、演出をすべて止める（上の reduce 設定）。
+   ========================================================== */
+:root {
+  --hero-delay: 0.2s;
+}
+body.home {
+  --hero-delay: 2s; /* トップはオープニングが終わってから */
+}
+html.skip-opening body.home {
+  --hero-delay: 0.2s;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes charUp {
+  from { opacity: 0; transform: translateY(0.6em) rotate(6deg); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes failsafeShow {
+  to { opacity: 1; }
+}
+@keyframes lineDraw {
+  to { transform: scaleX(1); }
+}
+@keyframes openingOut {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+@keyframes maskBar {
+  0%    { transform: scaleX(0); transform-origin: left; }
+  50%   { transform: scaleX(1); transform-origin: left; }
+  50.1% { transform: scaleX(1); transform-origin: right; }
+  100%  { transform: scaleX(0); transform-origin: right; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ----- オープニング（トップページのみ・1回の訪問で1度だけ） ----- */
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+  pointer-events: none;
+  animation: openingOut 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards;
+}
+html.skip-opening .opening {
+  display: none;
+}
+.opening-inner {
+  text-align: center;
+}
+.opening-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease) 0.1s forwards;
+}
+.opening-line {
+  display: block;
+  width: 200px;
+  height: 2px;
+  margin: 20px auto 16px;
+  background: #0ECD00;
+  box-shadow: 0 0 12px rgba(14, 205, 0, 0.7);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: lineDraw 0.9s var(--ease) 0.3s forwards;
+}
+.opening-text {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease) 0.6s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening { display: none; }
+}
+
+/* ----- ファーストビュー：順番に現れる（CSSだけで動く） ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sub,
+  .page-hero-en,
+  .hero-tag {
+    animation: fadeUp 0.9s var(--ease) var(--hero-delay) both;
+  }
+  .hero-tagline,
+  .hero-body {
+    animation: fadeUp 1s var(--ease) calc(var(--hero-delay) + 0.8s) both;
+  }
+  .breadcrumb,
+  .hero-copy .btn-green {
+    animation: fadeUp 0.9s var(--ease) calc(var(--hero-delay) + 0.9s) both;
+  }
+  .hero-scroll {
+    animation: fadeUp 0.9s var(--ease) calc(var(--hero-delay) + 1.2s) both;
+  }
+  /* 大きな見出しは main.js が1文字ずつに分ける。
+     万一JSが動かなくても、2.5秒後には必ず表示する。 */
+  html.js-reveal .hero-company-name:not(.is-split),
+  html.js-reveal .page-hero-title:not(.is-split),
+  html.js-reveal .hero-heading:not(.is-split) {
+    opacity: 0;
+    animation: failsafeShow 0s 2.5s forwards;
+  }
+}
+.is-split .char {
+  display: inline-block;
+  opacity: 0;
+  animation: charUp 0.9s var(--ease) forwards;
+  animation-delay: calc(var(--hero-delay) + var(--ci) * 0.07s);
+}
+
+/* ----- 見出し：スクロールで1文字ずつ現れる ----- */
+.anim-chars .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.7em) rotate(6deg);
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(var(--ci) * 0.035s);
+}
+.anim-chars.in .char {
+  opacity: 1;
+  transform: none;
+}
+
+/* ----- 写真：緑のバーが横切って現れる ----- */
+.anim-mask {
+  position: relative;
+  overflow: hidden;
+}
+.mask-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #0ECD00;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.anim-mask.in .mask-bar {
+  animation: maskBar 1.1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.anim-mask > :not(.mask-bar) {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.01s linear 0.55s;
+}
+.anim-mask.in > :not(.mask-bar) {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ----- リスト・表など：上から順番に現れる ----- */
+.anim-stagger > .stagger-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: calc(var(--si) * 0.08s + 0.1s);
+}
+.anim-stagger.in > .stagger-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* ----- 流れる大きな英字 ----- */
+.marquee {
+  overflow: hidden;
+  padding: 32px 0;
+  background: #0a0a0a;
+  border-top: 1px solid #1c1c1c;
+  border-bottom: 1px solid #1c1c1c;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee-track span {
+  padding-right: 0.6em;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(44px, 8vw, 112px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+}
+.marquee-track em {
+  font-style: inherit;
+  -webkit-text-stroke-color: rgba(14, 205, 0, 0.75);
+}
+
+/* ----- ヘッダー：下に読むと隠れ、上に戻すと出てくる ----- */
+.site-header {
+  transition: transform 0.45s var(--ease);
+}
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+/* 読んだ量を示す緑の線（溶接のビードのイメージ） */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: #0ECD00;
+  box-shadow: 0 0 8px rgba(14, 205, 0, 0.8);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ----- 施工実績カード：マウスを乗せると緑の線が伸びる ----- */
+.work-card-info::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 10px;
+  background: #0ECD00;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.work-card:hover .work-card-info::after {
+  transform: scaleX(1);
+}
+
+/* ----- ボタン：矢印が少し動く ----- */
+.btn-green,
+.text-link,
+.about-more,
+.works-all {
+  transition: background 0.2s, color 0.2s, letter-spacing 0.4s var(--ease);
+}
+.btn-green:hover,
+.text-link:hover,
+.about-more:hover,
+.works-all:hover {
+  letter-spacing: 0.14em;
+}
+
+.map-placeholder {
+  position: relative;
 }
