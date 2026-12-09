@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 試作公開中は検索に出さない。本番公開時にこの行を削除する -->
+  <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.classList.add('js-reveal');</script>
+  <title>施工実績 | 壱眞工業</title>
+  <meta name="description" content="壱眞工業の施工実績「俺のビード」。配管工事・溶接工事・鍛治製缶工事の事例をご紹介します。">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0e0e'/%3E%3Cpath d='M14 40 L28 24 L36 34 L50 18' stroke='%230ECD00' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%230ECD00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へスキップ</a>
+
+<!-- ===== HEADER（全ページ共通） ===== -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <img src="img/logo.webp" alt="" class="logo-icon">
+    <span class="logo-text">壱眞工業</span>
+  </a>
+  <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
+    <a href="service.html">事業内容</a>
+    <a href="works.html" aria-current="page">施工実績</a>
+    <a href="company.html">会社案内</a>
+    <a href="recruit.html">採用情報</a>
+    <a href="contact.html" class="global-nav-contact">お問い合わせ</a>
+  </nav>
+  <a href="contact.html" class="header-contact">お問い合わせ</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="global-nav">
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-label">メニュー</span>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero page-hero--works">
+  <div class="page-hero-inner">
+    <p class="page-hero-en">WORKS</p>
+    <h1 class="page-hero-title">施工実績「俺のビード」</h1>
+    <ol class="breadcrumb">
+      <li><a href="index.html">トップ</a></li>
+      <li aria-current="page">施工実績</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== WORKS LIST ===== -->
+<!-- 仮：写真と事例の内容は、壱眞工業さんの本物の施工写真が届いたら差し替える -->
+<section class="page-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="page-lead">一本一本のビード（溶接の跡）に、職人の仕事が表れます。<br>これまで手がけてきた施工の一部をご紹介します。</p>
+    </div>
+
+    <div class="works-filter" role="group" aria-label="工事の種類で絞り込む">
+      <button type="button" class="works-filter-btn" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" class="works-filter-btn" data-filter="haikan" aria-pressed="false">配管工事</button>
+      <button type="button" class="works-filter-btn" data-filter="yousetsu" aria-pressed="false">溶接工事</button>
+      <button type="button" class="works-filter-btn" data-filter="kaji" aria-pressed="false">鍛治・製缶工事</button>
+    </div>
+
+    <div class="works-grid works-grid--page">
+      <div class="work-card reveal" data-cat="yousetsu">
+        <img src="img/jarmoluk-welding-2819146_1920.webp" alt="ステンレス配管の溶接作業" loading="lazy">
+        <div class="work-card-info">
+          <div class="work-card-title">ステンレス配管溶接</div>
+          <div class="work-card-cat">溶接工事</div>
+        </div>
+      </div>
+      <div class="work-card reveal" data-cat="kaji">
+        <img src="img/about-kaji.webp" alt="製缶で組み上げた鋼製タンク" loading="lazy">
+        <div class="work-card-info">
+          <div class="work-card-title">大型タンク製作</div>
+          <div class="work-card-cat">鍛治・製缶工事</div>
+        </div>
+      </div>
+      <div class="work-card reveal" data-cat="haikan">
+        <img src="img/溶接された鋼管の接合部.webp" alt="工場設備配管の溶接接合部" loading="lazy">
+        <div class="work-card-info">
+          <div class="work-card-title">工場設備配管</div>
+          <div class="work-card-cat">各種配管工事</div>
+        </div>
+      </div>
+      <div class="work-card reveal" data-cat="haikan">
+        <img src="img/about-haikan.webp" alt="施設内の配管" loading="lazy">
+        <div class="work-card-info">
+          <div class="work-card-title">設備配管の更新工事</div>
+          <div class="work-card-cat">各種配管工事</div>
+        </div>
+      </div>
+      <div class="work-card reveal" data-cat="yousetsu">
+        <img src="img/about-yousetsu.webp" alt="TIG溶接の火花" loading="lazy">
+        <div class="work-card-info">
+          <div class="work-card-title">TIG溶接による仕上げ</div>
+          <div class="work-card-cat">溶接工事</div>
+        </div>
+      </div>
+      <div class="work-card reveal" data-cat="kaji">
+        <img src="img/溶接作業の道具と材料.webp" alt="鍛治工事の道具と鋼材" loading="lazy">
+        <div class="work-card-info">
+          <div class="work-card-title">鉄骨階段・手すり製作</div>
+          <div class="work-card-cat">鍛治・製缶工事</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT CTA ===== -->
+<section class="contact reveal">
+  <div class="section-label">CONTACT</div>
+  <h2 class="contact-title">お気軽にご相談ください</h2>
+  <p class="contact-sub">「こんな工事もできる？」というご相談も歓迎です。</p>
+  <a href="contact.html" class="contact-btn">お問い合わせフォームへ</a>
+  <div class="contact-tel">
+    お電話でのお問い合わせ
+    <a href="tel:000-0000-0000">000-0000-0000</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER（全ページ共通） ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <a href="index.html" class="logo">
+        <img src="img/logo.webp" alt="" class="logo-icon">
+        <span class="logo-text">壱眞工業</span>
+      </a>
+      <span class="footer-logo-sub">ISSHIN KOGYO</span>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="index.html">トップ</a>
+      <a href="service.html">事業内容</a>
+      <a href="works.html">施工実績</a>
+      <a href="company.html">会社案内</a>
+      <a href="recruit.html">採用情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <address class="footer-address">
+      〒000-0000<br>
+      ○○県○○市○○町0-0-0<br>
+      TEL: <a href="tel:000-0000-0000">000-0000-0000</a>
+    </address>
+  </div>
+  <div class="footer-bottom">
+    <small class="footer-copy">© 2026 壱眞工業 All Rights Reserved.</small>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

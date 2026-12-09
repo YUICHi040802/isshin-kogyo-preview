@@ -18,25 +18,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
 
 <a href="#main" class="skip-link">本文へスキップ</a>
 
-<!-- ===== HEADER ===== -->
-<header>
-  <a href="#" class="logo">
-    <img src="img/logo.webp" alt="壱眞工業ロゴ" class="logo-icon">
+<!-- ===== HEADER（全ページ共通） ===== -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <img src="img/logo.webp" alt="" class="logo-icon">
     <span class="logo-text">壱眞工業</span>
   </a>
-  <nav>
-    <a href="#about">私たちについて</a>
-    <a href="#works">俺のビード</a>
-    <a href="tame.html">チーム</a>
-    <a href="#news">お知らせ</a>
+  <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
+    <a href="service.html">事業内容</a>
+    <a href="works.html">施工実績</a>
+    <a href="company.html">会社案内</a>
+    <a href="recruit.html">採用情報</a>
+    <a href="contact.html" class="global-nav-contact">お問い合わせ</a>
   </nav>
-  <a href="#contact" class="header-contact">お問い合わせ</a>
+  <a href="contact.html" class="header-contact">お問い合わせ</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="global-nav">
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-label">メニュー</span>
+  </button>
 </header>
 
 <!-- ===== HERO ===== -->
@@ -48,11 +53,10 @@
     <p class="hero-sub">ISSHIN KOGYO</p>
     <div class="hero-title">
       <h1 class="hero-company-name">
-      壱眞<span>工業</span>
-    </h1>
-    <p class="hero-tagline"><ruby>壱<rt>ひと</rt></ruby>つの<ruby>道<rt>みち</rt></ruby>を、<ruby>眞直<rt>まっすぐ</rt></ruby>に。</p>
+        壱眞<span>工業</span>
+      </h1>
+      <p class="hero-tagline"><ruby>壱<rt>ひと</rt></ruby>つの<ruby>道<rt>みち</rt></ruby>を、<ruby>眞直<rt>まっすぐ</rt></ruby>に。</p>
     </div>
-
   </div>
   <div class="hero-scroll">
     <div class="hero-scroll-line"></div>
@@ -63,29 +67,30 @@
 <main id="main" tabindex="-1">
 
 <!-- ===== NEWS ===== -->
+<!-- 仮：お知らせの中身は壱眞工業さんに確認して差し替える -->
 <div class="news-ticker reveal" id="news">
   <span class="news-label">NEWS</span>
   <div class="news-items">
     <div class="news-item">
-      <time>2024.03.15</time>
-      <a href="#">会社案内パンフレットを更新しました</a>
+      <time datetime="2026-12">2026.12</time>
+      <span>ホームページを公開しました</span>
     </div>
     <div class="news-item">
-      <time>2024.02.20</time>
-      <a href="#">施工事例を追加しました</a>
+      <time datetime="2026-12">2026.12</time>
+      <span>施工実績を掲載しました</span>
     </div>
     <div class="news-item">
-      <time>2024.01.10</time>
-      <a href="#">ホームページをリニューアルしました</a>
+      <time datetime="2026-12">2026.12</time>
+      <span>採用情報を掲載しました</span>
     </div>
   </div>
 </div>
 
-<!-- ===== ABOUT ===== -->
+<!-- ===== ABOUT（事業紹介） ===== -->
 <div class="about-pin-spacer" id="about">
 <section class="about about-sticky">
   <div class="container">
-    <div class="section-label">ABOUT US</div>
+    <div class="section-label">SERVICE</div>
     <div class="about-blocks">
 
       <div class="about-block">
@@ -96,7 +101,8 @@
         <div class="about-block-right">
           <h3 class="about-block-title">私たちは職人です</h3>
           <p class="about-block-text">当社は、工場や施設の配管工事を通じて、 <br>日々の業務が滞りなく進む環境づくりをお手伝いしています。<br> 現場の状況を丁寧に確認し、<br>「任せてよかった」と思っていただける施工を心がけています。</p>
-           <img src="img/about-haikan-right-img.webp" alt="配管の画像" class="about-block-right-img">
+          <a href="service.html#haikan" class="about-more">配管工事について詳しく →</a>
+          <img src="img/about-haikan-right-img.webp" alt="" class="about-block-right-img">
         </div>
       </div>
 
@@ -112,7 +118,8 @@
 電流調整と棒送りのリズム、そして職人の集中力が完全に調和した証です。<br>
 壱眞工業は、仕上げの美しさに徹底的にこだわります。 <br>
 サニタリー配管などの衛生管理が厳しい現場や、人の目に触れる化粧配管において、<br>機能性と美観を兼ね備えた施工をお届けしています。</p>
-<img src="img/about-yousetsu-right-img.webp" alt="配管の画像" class="about-block-right-img">
+          <a href="service.html#yousetsu" class="about-more">溶接工事について詳しく →</a>
+          <img src="img/about-yousetsu-right-img.webp" alt="" class="about-block-right-img">
         </div>
       </div>
 
@@ -124,7 +131,8 @@
         <div class="about-block-right">
           <p class="about-block-text">図面通りにいかない現場こそ、私たちの出番です。<br>
 図面製作から工場加工、現場据付まで一貫対応。<br> 階段・デッキ・手すりの製作、ダクト補修、現場での切断・溶接まで、<br>「今すぐ何とかしてほしい」現場に、確かな溶接技術で応えます。安全性・精度・対応力。<br>任せて安心できる鉄工事をお約束します。</p>
-<img src="img/about-kaji-right-img.webp" alt="配管の画像" class="about-block-right-img">
+          <a href="service.html#kaji" class="about-more">鍛治・製缶工事について詳しく →</a>
+          <img src="img/about-kaji-right-img.webp" alt="" class="about-block-right-img">
         </div>
       </div>
 
@@ -133,7 +141,6 @@
 </section>
 </div>
 
-
 <div class="weld-seam" aria-hidden="true"></div>
 
 <!-- ===== WORKS ===== -->
@@ -141,9 +148,10 @@
   <div class="container">
     <div class="works-header reveal">
       <div>
-        <div class="section-label">skill</div>
+        <div class="section-label">WORKS</div>
         <h2 class="section-title">俺のビード</h2>
       </div>
+      <a href="works.html" class="works-all">施工実績をもっと見る →</a>
     </div>
     <div class="works-grid">
       <div class="work-card reveal">
@@ -157,7 +165,7 @@
         <img src="img/about-kaji.webp" alt="製缶で組み上げた鋼製タンク" loading="lazy">
         <div class="work-card-info">
           <div class="work-card-title">大型タンク製作</div>
-          <div class="work-card-cat">鋼治・製缶工事</div>
+          <div class="work-card-cat">鍛治・製缶工事</div>
         </div>
       </div>
       <div class="work-card reveal">
@@ -171,19 +179,29 @@
   </div>
 </section>
 
+<!-- ===== MESSAGE（代表の想い） ===== -->
+<section class="top-message reveal">
+  <div class="container">
+    <div class="section-label">MESSAGE</div>
+    <h2 class="section-title">綺麗な溶接は、壊れない。</h2>
+    <p class="top-message-text">見た目の美しさは、そのまま強さと長持ちにつながります。<br>壱眞工業は、一本一本の溶接に職人の誇りを込め、<br>現場の「任せてよかった」を積み重ねてきました。</p>
+    <a href="company.html" class="text-link">代表あいさつ・会社案内を見る →</a>
+  </div>
+</section>
+
 <div class="weld-seam" aria-hidden="true"></div>
 
-<!-- ===== TEAM ===== -->
+<!-- ===== TEAM（採用への入口） ===== -->
 <section class="team" id="team">
   <div class="team-inner">
     <div class="team-text reveal">
-      <div class="section-label">TEAM</div>
+      <div class="section-label">RECRUIT</div>
       <h2 class="section-title">
         最高のチームと<br>やさしさが溢れる現場です。
       </h2>
       <div class="gold-divider"></div>
       <p>溶接って、こんなに笑いが多い職場だったっけ。 <br>入ってみてわかる、想像と全然ちがう現場があります。</p>
-      <a href="tame.html" class="team-btn">もっと詳しく知る</a>
+      <a href="recruit.html" class="team-btn">採用情報を見る</a>
     </div>
     <div class="team-img reveal">
       <div class="team-img-placeholder">
@@ -198,7 +216,7 @@
   <div class="section-label">CONTACT</div>
   <h2 class="contact-title">お問い合わせ</h2>
   <p class="contact-sub">どんなお仕事でもお気軽にご相談ください！</p>
-  <a href="tel:000-0000-0000" class="contact-btn">お仕事のご相談はこちらへ</a>
+  <a href="contact.html" class="contact-btn">お問い合わせフォームへ</a>
   <div class="contact-tel">
     お電話でのお問い合わせ
     <a href="tel:000-0000-0000">000-0000-0000</a>
@@ -207,27 +225,28 @@
 
 </main>
 
-<!-- ===== FOOTER ===== -->
+<!-- ===== FOOTER（全ページ共通） ===== -->
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">
-      <a href="#top" class="logo">
-        <img src="img/logo.webp" alt="壱眞工業ロゴ" class="logo-icon">
+      <a href="index.html" class="logo">
+        <img src="img/logo.webp" alt="" class="logo-icon">
         <span class="logo-text">壱眞工業</span>
       </a>
-      <span class="footer-logo-sub">ISSHIN KOGYO CO., LTD.</span>
+      <span class="footer-logo-sub">ISSHIN KOGYO</span>
     </div>
-    <nav class="footer-nav">
-      <a href="#about">私たちについて</a>
-      <a href="#works">俺のビード</a>
-      <a href="tame.html">チーム</a>
-       <a href="#news">お知らせ</a>
-      <a href="#contact">お問い合わせ</a>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="index.html">トップ</a>
+      <a href="service.html">事業内容</a>
+      <a href="works.html">施工実績</a>
+      <a href="company.html">会社案内</a>
+      <a href="recruit.html">採用情報</a>
+      <a href="contact.html">お問い合わせ</a>
     </nav>
     <address class="footer-address">
       〒000-0000<br>
       ○○県○○市○○町0-0-0<br>
-      TEL: 000-0000-0000
+      TEL: <a href="tel:000-0000-0000">000-0000-0000</a>
     </address>
   </div>
   <div class="footer-bottom">

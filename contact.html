@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 試作公開中は検索に出さない。本番公開時にこの行を削除する -->
+  <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.classList.add('js-reveal');</script>
+  <title>お問い合わせ | 壱眞工業</title>
+  <meta name="description" content="壱眞工業へのお問い合わせ。工事のご依頼・お見積り、採用に関するご質問など、お気軽にご連絡ください。">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0e0e'/%3E%3Cpath d='M14 40 L28 24 L36 34 L50 18' stroke='%230ECD00' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%230ECD00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へスキップ</a>
+
+<!-- ===== HEADER（全ページ共通） ===== -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <img src="img/logo.webp" alt="" class="logo-icon">
+    <span class="logo-text">壱眞工業</span>
+  </a>
+  <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
+    <a href="service.html">事業内容</a>
+    <a href="works.html">施工実績</a>
+    <a href="company.html">会社案内</a>
+    <a href="recruit.html">採用情報</a>
+    <a href="contact.html" class="global-nav-contact" aria-current="page">お問い合わせ</a>
+  </nav>
+  <a href="contact.html" class="header-contact" aria-current="page">お問い合わせ</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="global-nav">
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-label">メニュー</span>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero page-hero--contact">
+  <div class="page-hero-inner">
+    <p class="page-hero-en">CONTACT</p>
+    <h1 class="page-hero-title">お問い合わせ</h1>
+    <ol class="breadcrumb">
+      <li><a href="index.html">トップ</a></li>
+      <li aria-current="page">お問い合わせ</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container container--narrow">
+
+    <!-- 電話 -->
+    <div class="tel-box reveal">
+      <p class="tel-box-label">お電話でのお問い合わせ</p>
+      <a href="tel:000-0000-0000" class="tel-box-number">000-0000-0000</a>
+      <!-- 仮：受付時間は壱眞工業さんに確認 -->
+      <p class="tel-box-note">受付時間 8:00〜17:00（土日祝を除く）<br>現場作業中は出られないことがあります。折り返しご連絡します。</p>
+    </div>
+
+    <!-- フォーム -->
+    <!-- 仮：送信の仕組み（メールが届く設定）は後で組み込む。今は送信しても届かない -->
+    <div class="reveal">
+      <div class="section-label">FORM</div>
+      <h2 class="section-title">フォームでのお問い合わせ</h2>
+      <p class="page-lead">以下の項目をご入力のうえ、送信してください。<span class="required">必須</span>の項目は必ずご入力ください。</p>
+    </div>
+
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="form-row">
+        <label for="f-type">お問い合わせの種類<span class="required">必須</span></label>
+        <select id="f-type" name="type" required>
+          <option value="">選択してください</option>
+          <option value="work">工事のご依頼・お見積り</option>
+          <option value="recruit">採用について</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="f-company">会社名</label>
+        <input type="text" id="f-company" name="company" autocomplete="organization">
+      </div>
+      <div class="form-row">
+        <label for="f-name">お名前<span class="required">必須</span></label>
+        <input type="text" id="f-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="form-row">
+        <label for="f-email">メールアドレス<span class="required">必須</span></label>
+        <input type="email" id="f-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="form-row">
+        <label for="f-tel">電話番号</label>
+        <input type="tel" id="f-tel" name="tel" autocomplete="tel">
+      </div>
+      <div class="form-row">
+        <label for="f-message">お問い合わせ内容<span class="required">必須</span></label>
+        <textarea id="f-message" name="message" rows="7" required></textarea>
+      </div>
+      <p class="form-privacy">ご入力いただいた個人情報は、お問い合わせへの回答のためにのみ使用します。</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="contact-btn form-submit">送信する</button>
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER（全ページ共通） ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <a href="index.html" class="logo">
+        <img src="img/logo.webp" alt="" class="logo-icon">
+        <span class="logo-text">壱眞工業</span>
+      </a>
+      <span class="footer-logo-sub">ISSHIN KOGYO</span>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="index.html">トップ</a>
+      <a href="service.html">事業内容</a>
+      <a href="works.html">施工実績</a>
+      <a href="company.html">会社案内</a>
+      <a href="recruit.html">採用情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <address class="footer-address">
+      〒000-0000<br>
+      ○○県○○市○○町0-0-0<br>
+      TEL: <a href="tel:000-0000-0000">000-0000-0000</a>
+    </address>
+  </div>
+  <div class="footer-bottom">
+    <small class="footer-copy">© 2026 壱眞工業 All Rights Reserved.</small>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

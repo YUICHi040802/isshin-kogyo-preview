@@ -109,4 +109,96 @@
     // clears itself the moment nothing is left pending.
     const safety = setInterval(check, 1000);
   })();
+
+  /* ===== スマホ用メニュー（全ページ共通） ===== */
+  (function () {
+    const header = document.querySelector('.site-header');
+    const toggle = document.querySelector('.menu-toggle');
+    if (!header || !toggle) return;
+    const label = toggle.querySelector('.menu-toggle-label');
+
+    function setOpen(open) {
+      header.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? '閉じる' : 'メニュー';
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!header.classList.contains('is-open'));
+    });
+    // メニュー内のリンクを押したら閉じる（同じページ内の移動でも閉じるように）
+    header.querySelectorAll('.global-nav a').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    // パソコン幅に戻ったら、開いたままの状態を解除する
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
+      if (e.matches) setOpen(false);
+    });
+  })();
+
+  /* ===== 施工実績の絞り込み（works.html） ===== */
+  (function () {
+    const buttons = Array.from(document.querySelectorAll('.works-filter-btn'));
+    const cards = Array.from(document.querySelectorAll('.work-card[data-cat]'));
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const filter = btn.dataset.filter;
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          const show = filter === 'all' || card.dataset.cat === filter;
+          card.hidden = !show;
+          // 絞り込みで出てきたカードが透明のまま残らないようにする
+          if (show) card.classList.add('in');
+        });
+      });
+    });
+  })();
+
+  /* ===== お問い合わせフォーム（contact.html） =====
+     送信の仕組み（メールが届く設定）はまだ組み込んでいない。
+     入力チェックだけ行い、試作版であることを画面に表示する。 */
+  (function () {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    const status = document.getElementById('form-status');
+
+    // 採用ページから来たときは「採用について」を最初から選んでおく
+    const type = new URLSearchParams(window.location.search).get('type');
+    const select = form.querySelector('select[name="type"]');
+    if (type && select && select.querySelector('option[value="' + type + '"]')) {
+      select.value = type;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fields = Array.from(form.querySelectorAll('input, select, textarea'));
+      let firstInvalid = null;
+      fields.forEach(function (field) {
+        const ok = field.checkValidity();
+        field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !firstInvalid) firstInvalid = field;
+      });
+
+      if (firstInvalid) {
+        status.classList.add('is-error');
+        status.textContent = '入力されていない項目、または正しくない項目があります。赤い枠の項目をご確認ください。';
+        firstInvalid.focus();
+        return;
+      }
+
+      status.classList.remove('is-error');
+      status.textContent = '入力内容に問題はありません。※現在は試作版のため、送信はされません。お急ぎの方はお電話でご連絡ください。';
+    });
+  })();
 })();

@@ -18,19 +18,25 @@
 
 <a href="#main" class="skip-link">本文へスキップ</a>
 
-<!-- HEADER -->
-<header>
+<!-- ===== HEADER（全ページ共通） ===== -->
+<header class="site-header">
   <a href="index.html" class="logo">
-    <img src="img/logo.webp" alt="壱眞工業" class="logo-icon">
+    <img src="img/logo.webp" alt="" class="logo-icon">
     <span class="logo-text">壱眞工業</span>
   </a>
-  <nav>
-    <a href="index.html#about">私たちについて</a>
-    <a href="index.html#works">俺のビード</a>
-    <a href="tame.html">チーム</a>
-    <a href="index.html#news">お知らせ</a>
+  <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
+    <a href="service.html">事業内容</a>
+    <a href="works.html">施工実績</a>
+    <a href="company.html">会社案内</a>
+    <a href="recruit.html" aria-current="page">採用情報</a>
+    <a href="contact.html" class="global-nav-contact">お問い合わせ</a>
   </nav>
-  <a href="index.html#contact" class="btn-contact">お問い合わせ</a>
+  <a href="contact.html" class="header-contact">お問い合わせ</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="global-nav">
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-label">メニュー</span>
+  </button>
 </header>
 
 <main id="main" tabindex="-1">
@@ -41,7 +47,7 @@
     <p class="hero-tag">RECRUIT</p>
     <h1 class="hero-heading">火花の向こうに、技術がある</h1>
     <p class="hero-body">経験不問、必要なのは、本気だけ。少人数の現場で、一から本物の溶接技術を身につける。</p>
-    <a href="#contact" class="btn-green">話を聞いてみたい人はこちら →</a>
+    <a href="#entry" class="btn-green">話を聞いてみたい人はこちら →</a>
   </div>
 </section>
 
@@ -118,7 +124,7 @@
       <span class="strengths-tag">相談しやすい環境</span>
       <span class="strengths-tag">基礎からしっかり教える</span>
     </div>
-    <a href="#contact" class="btn-green">仲間になりたい方はこちら →</a>
+    <a href="#entry" class="btn-green">仲間になりたい方はこちら →</a>
   </div>
   <div class="strengths-right">
     <img src="img/human-img.webp" alt="職人">
@@ -151,25 +157,90 @@
   </div>
 </section>
 
+<div class="weld-seam" aria-hidden="true"></div>
+
+<!-- ===== 募集要項 ===== -->
+<!-- 仮：○○の部分と条件はすべて壱眞工業さんに確認して差し替える -->
+<section class="page-section" id="requirements">
+  <div class="container container--narrow reveal">
+    <div class="section-label">REQUIREMENTS</div>
+    <h2 class="section-title">募集要項</h2>
+    <table class="info-table">
+      <tbody>
+        <tr><th scope="row">職種</th><td>溶接工・配管工（見習いから可）</td></tr>
+        <tr><th scope="row">仕事内容</th><td>工場・施設での配管工事、溶接工事、鍛治・製缶工事</td></tr>
+        <tr><th scope="row">応募資格</th><td>経験・資格は問いません。<br>普通自動車免許（○○）</td></tr>
+        <tr><th scope="row">勤務地</th><td>○○県○○市（各現場）</td></tr>
+        <tr><th scope="row">勤務時間</th><td>8:00〜17:00（休憩あり）</td></tr>
+        <tr><th scope="row">給与</th><td>月給○○万円〜（経験・能力を考慮します）</td></tr>
+        <tr><th scope="row">休日・休暇</th><td>○○</td></tr>
+        <tr><th scope="row">待遇</th><td>○○</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== よくある質問 ===== -->
+<!-- 仮：回答の中身は壱眞工業さんに確認する -->
+<section class="page-section page-section--alt" id="faq">
+  <div class="container container--narrow reveal">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">よくある質問</h2>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>溶接をやったことがなくても大丈夫ですか？</summary>
+        <p>大丈夫です。今いる職人にも、未経験から始めた人がたくさんいます。道具の使い方など、基礎から順番に教えます。</p>
+      </details>
+      <details class="faq-item">
+        <summary>資格を持っていなくても応募できますか？</summary>
+        <p>できます。必要な資格は、働きながら取っていけます。</p>
+      </details>
+      <details class="faq-item">
+        <summary>応募の前に、話を聞いたり見学したりできますか？</summary>
+        <p>できます。お問い合わせフォームから「採用について」を選んで、お気軽にご連絡ください。</p>
+      </details>
+      <details class="faq-item">
+        <summary>どんな人が働いていますか？</summary>
+        <p>少人数のチームで、相談しやすい雰囲気です。分からないことは、いつでも先輩に聞けます。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- RECRUIT BANNER -->
-<section class="recruit-banner reveal" id="contact">
-  <a href="index.html#contact" class="btn-green">仲間になりたい方はこちら →</a>
+<section class="recruit-banner reveal" id="entry">
+  <a href="contact.html?type=recruit" class="btn-green">応募・お問い合わせはこちら →</a>
 </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- ===== FOOTER（全ページ共通） ===== -->
 <footer>
-  <a href="index.html" class="logo">
-    <img src="img/logo.webp" alt="壱眞工業" class="logo-icon">
-    <span class="logo-text">壱眞工業</span>
-  </a>
-  <nav class="tame-footer-nav">
-    <a href="index.html#about">私たちについて</a>
-    <a href="index.html#works">俺のビード</a>
-    <a href="index.html#contact">お問い合わせ</a>
-  </nav>
-  <small>© 2026 壱眞工業 All Rights Reserved.</small>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <a href="index.html" class="logo">
+        <img src="img/logo.webp" alt="" class="logo-icon">
+        <span class="logo-text">壱眞工業</span>
+      </a>
+      <span class="footer-logo-sub">ISSHIN KOGYO</span>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="index.html">トップ</a>
+      <a href="service.html">事業内容</a>
+      <a href="works.html">施工実績</a>
+      <a href="company.html">会社案内</a>
+      <a href="recruit.html">採用情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <address class="footer-address">
+      〒000-0000<br>
+      ○○県○○市○○町0-0-0<br>
+      TEL: <a href="tel:000-0000-0000">000-0000-0000</a>
+    </address>
+  </div>
+  <div class="footer-bottom">
+    <small class="footer-copy">© 2026 壱眞工業 All Rights Reserved.</small>
+  </div>
 </footer>
 
 <script src="js/main.js" defer></script>
