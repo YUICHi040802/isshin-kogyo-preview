@@ -2665,3 +2665,49 @@ html.skip-opening .opening {
     gap: 12px;
   }
 }
+
+/* ===== トップ：SERVICE（スクロールで重なる3枚）のスマホ表示 =====
+   スマホでは写真の枠の高さが0になり、文章しか見えていなかった。
+   画面の上を写真、下を文章に分けて、1枚が画面に収まるようにする。 */
+@media (max-width: 900px) {
+  .about-sticky .section-label {
+    top: 76px;
+    left: 24px;
+  }
+  .about-sticky .about-block {
+    grid-template-rows: minmax(180px, 45%) 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .about-sticky .about-block-left {
+    height: auto;
+  }
+  .about-sticky .about-block-right {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: 28px 24px 24px;
+    justify-content: flex-start;
+    border-left: none;
+    border-top: 1px solid rgb(113, 113, 113);
+  }
+  .about-sticky .about-block-right .about-block-title {
+    font-size: 20px;
+  }
+  .about-sticky .about-block-text {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .about-sticky .about-block-text br {
+    display: none;
+  }
+  .about-sticky .about-block-right-img {
+    width: 140px;
+    opacity: 0.4;
+  }
+  .about-block:nth-child(3) .about-block-left-bg {
+    height: 80%;
+  }
+}
