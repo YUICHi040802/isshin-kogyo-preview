@@ -1,0 +1,6 @@
+# 検索エンジン向けの案内ファイル
+# DEPLOY STEP: 公開URLが決まったら、下の Sitemap の「example.com」を本物のドメインに差し替える
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

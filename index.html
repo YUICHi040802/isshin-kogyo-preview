@@ -12,10 +12,14 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0e0e'/%3E%3Cpath d='M14 40 L28 24 L36 34 L50 18' stroke='%230ECD00' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%230ECD00'/%3E%3C/svg%3E">
   <meta property="og:title" content="壱眞工業 | 配管・溶接・鍛治製缶の専門集団">
   <meta property="og:description" content="綺麗な溶接は、壊れない。壱眞工業の職人技をご覧ください。">
-  <!-- DEPLOY STEP: og:image と og:url は公開URLが決まってから絶対URLに差し替える -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="壱眞工業">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- DEPLOY STEP: og:image・og:url は公開URLが決まってから絶対URLに差し替え、canonical も追加する -->
   <meta property="og:image" content="img/logo.webp">
-  <meta property="og:url" content="">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -24,7 +28,7 @@
 <!-- ===== OPENING（トップページのみ・1回の訪問で1度だけ） ===== -->
 <div class="opening" aria-hidden="true">
   <div class="opening-inner">
-    <img src="img/logo.webp" alt="" class="opening-logo">
+    <img src="img/logo.webp" width="400" height="400" alt="" class="opening-logo">
     <span class="opening-line"></span>
     <p class="opening-text">ISSHIN KOGYO</p>
   </div>
@@ -35,7 +39,7 @@
 <!-- ===== HEADER（全ページ共通） ===== -->
 <header class="site-header">
   <a href="index.html" class="logo">
-    <img src="img/logo.webp" alt="" class="logo-icon">
+    <img src="img/logo.webp" width="400" height="400" alt="" class="logo-icon">
     <span class="logo-text">壱眞工業</span>
   </a>
   <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
@@ -65,6 +69,12 @@
         壱眞<span>工業</span>
       </h1>
       <p class="hero-tagline"><ruby>壱<rt>ひと</rt></ruby>つの<ruby>道<rt>みち</rt></ruby>を、<ruby>眞直<rt>まっすぐ</rt></ruby>に。</p>
+    </div>
+    <!-- 最初の画面で「何の会社か」と「次に押すボタン」が分かるようにする -->
+    <p class="hero-lead">配管工事・溶接工事・鍛治製缶工事。<br>図面製作から現場据付まで、職人が一貫して手がけます。</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="contact-btn">無料で相談する</a>
+      <a href="works.html" class="hero-btn-sub">施工実績を見る →</a>
     </div>
   </div>
   <div class="hero-scroll">
@@ -104,20 +114,20 @@
 
       <div class="about-block">
         <div class="about-block-left">
-          <img src="img/about-haikan.webp" alt="配管の画像" class="about-block-left-bg">
+          <img src="img/about-haikan.webp" width="1536" height="1024" alt="工場の設備配管" class="about-block-left-bg">
           <h2 class="about-block-title">各種配管工事</h2>
         </div>
         <div class="about-block-right">
           <h3 class="about-block-title">私たちは職人です</h3>
           <p class="about-block-text">当社は、工場や施設の配管工事を通じて、 <br>日々の業務が滞りなく進む環境づくりをお手伝いしています。<br> 現場の状況を丁寧に確認し、<br>「任せてよかった」と思っていただける施工を心がけています。</p>
           <a href="service.html#haikan" class="about-more">配管工事について詳しく →</a>
-          <img src="img/about-haikan-right-img.webp" alt="" class="about-block-right-img">
+          <img src="img/about-haikan-right-img.webp" width="1536" height="1024" alt="" class="about-block-right-img">
         </div>
       </div>
 
       <div class="about-block">
         <div class="about-block-left">
-          <img src="img/about-yousetsu.webp" alt="溶接火花の画像" class="about-block-left-bg">
+          <img src="img/about-yousetsu.webp" width="1920" height="1258" alt="溶接作業で飛び散る火花" class="about-block-left-bg">
           <h2 class="about-block-title">溶接工事</h2>
         </div>
         <div class="about-block-right">
@@ -128,20 +138,20 @@
 壱眞工業は、仕上げの美しさに徹底的にこだわります。 <br>
 サニタリー配管などの衛生管理が厳しい現場や、人の目に触れる化粧配管において、<br>機能性と美観を兼ね備えた施工をお届けしています。</p>
           <a href="service.html#yousetsu" class="about-more">溶接工事について詳しく →</a>
-          <img src="img/about-yousetsu-right-img.webp" alt="" class="about-block-right-img">
+          <img src="img/about-yousetsu-right-img.webp" width="1536" height="1024" alt="" class="about-block-right-img">
         </div>
       </div>
 
       <div class="about-block">
         <div class="about-block-left">
-          <img src="img/about-kaji.webp" alt="製缶製品の画像" class="about-block-left-bg">
+          <img src="img/about-kaji.webp" width="1536" height="1024" alt="製缶で製作した鋼製品" class="about-block-left-bg">
           <h2 class="about-block-title">鍛治・製缶工事</h2>
         </div>
         <div class="about-block-right">
           <p class="about-block-text">図面通りにいかない現場こそ、私たちの出番です。<br>
 図面製作から工場加工、現場据付まで一貫対応。<br> 階段・デッキ・手すりの製作、ダクト補修、現場での切断・溶接まで、<br>「今すぐ何とかしてほしい」現場に、確かな溶接技術で応えます。安全性・精度・対応力。<br>任せて安心できる鉄工事をお約束します。</p>
           <a href="service.html#kaji" class="about-more">鍛治・製缶工事について詳しく →</a>
-          <img src="img/about-kaji-right-img.webp" alt="" class="about-block-right-img">
+          <img src="img/about-kaji-right-img.webp" width="945" height="707" alt="" class="about-block-right-img">
         </div>
       </div>
 
@@ -151,6 +161,35 @@
 </div>
 
 <div class="weld-seam" aria-hidden="true"></div>
+
+<!-- ===== STRENGTH（選ばれる理由） =====
+     既存の文章で約束している内容だけを並べている。
+     数字（創業年数・施工件数など）がもらえたら、各項目に足すとさらに強くなる -->
+<section class="strength page-section" id="strength">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">STRENGTH</div>
+      <h2 class="section-title">壱眞工業が選ばれる理由</h2>
+    </div>
+    <ol class="strength-list reveal">
+      <li class="strength-item">
+        <span class="strength-num">01</span>
+        <h3 class="strength-title">仕上げが美しい溶接</h3>
+        <p>「綺麗な溶接は、壊れない」。均一なビード（溶接の跡）は強さと長持ちの証です。サニタリー配管や化粧配管など、見た目と衛生が問われる現場にも対応します。</p>
+      </li>
+      <li class="strength-item">
+        <span class="strength-num">02</span>
+        <h3 class="strength-title">図面から据付まで一貫対応</h3>
+        <p>図面製作・工場加工・現場据付まで自社で担当。工事ごとに業者を分ける必要がないので、打ち合わせから完了まで話が早く進みます。</p>
+      </li>
+      <li class="strength-item">
+        <span class="strength-num">03</span>
+        <h3 class="strength-title">「今すぐ」に応える対応力</h3>
+        <p>図面通りにいかない現場こそ、私たちの出番です。現場での切断・補修溶接など、急ぎのご相談もまずはお電話ください。</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
 <!-- ===== WORKS ===== -->
 <section class="works" id="works">
@@ -164,21 +203,21 @@
     </div>
     <div class="works-grid">
       <div class="work-card reveal">
-        <img src="img/jarmoluk-welding-2819146_1920.webp" alt="ステンレス配管の溶接作業" loading="lazy">
+        <img src="img/jarmoluk-welding-2819146_1920.webp" width="1920" height="1280" alt="ステンレス配管の溶接作業" loading="lazy">
         <div class="work-card-info">
           <div class="work-card-title">ステンレス配管溶接</div>
           <div class="work-card-cat">溶接工事</div>
         </div>
       </div>
       <div class="work-card reveal">
-        <img src="img/about-kaji.webp" alt="製缶で組み上げた鋼製タンク" loading="lazy">
+        <img src="img/about-kaji.webp" width="1536" height="1024" alt="製缶で組み上げた鋼製タンク" loading="lazy">
         <div class="work-card-info">
           <div class="work-card-title">大型タンク製作</div>
           <div class="work-card-cat">鍛治・製缶工事</div>
         </div>
       </div>
       <div class="work-card reveal">
-        <img src="img/溶接された鋼管の接合部.webp" alt="工場設備配管の溶接接合部" loading="lazy">
+        <img src="img/溶接された鋼管の接合部.webp" width="1536" height="1024" alt="工場設備配管の溶接接合部" loading="lazy">
         <div class="work-card-info">
           <div class="work-card-title">工場設備配管</div>
           <div class="work-card-cat">各種配管工事</div>
@@ -222,7 +261,7 @@
     </div>
     <div class="team-img reveal">
       <div class="team-img-placeholder">
-        <img src="img/team-img.webp" alt="チームの画像">
+        <img src="img/team-img.webp" width="1536" height="1024" alt="壱眞工業の職人チーム">
       </div>
     </div>
   </div>
@@ -247,7 +286,7 @@
   <div class="footer-inner">
     <div class="footer-logo">
       <a href="index.html" class="logo">
-        <img src="img/logo.webp" alt="" class="logo-icon">
+        <img src="img/logo.webp" width="400" height="400" alt="" class="logo-icon">
         <span class="logo-text">壱眞工業</span>
       </a>
       <span class="footer-logo-sub">ISSHIN KOGYO</span>
@@ -268,6 +307,7 @@
   </div>
   <div class="footer-bottom">
     <small class="footer-copy">© 2026 壱眞工業 All Rights Reserved.</small>
+    <nav class="footer-policy" aria-label="規約"><a href="privacy.html">プライバシーポリシー</a></nav>
   </div>
 </footer>
 

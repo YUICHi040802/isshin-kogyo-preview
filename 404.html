@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!-- サーバーの設定で「存在しないURL」のときにこのページを表示させる（例：.htaccess に ErrorDocument 404 /404.html）。
+     サブフォルダのURLで表示されてもリンクが切れないよう、公開時に各リンクを「/」から始まる形に直すとより安全 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 404ページは公開後も検索に出さない（この行は消さない） -->
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.classList.add('js-reveal');</script>
+  <title>ページが見つかりません | 壱眞工業</title>
+  <meta name="description" content="お探しのページは見つかりませんでした。">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0e0e'/%3E%3Cpath d='M14 40 L28 24 L36 34 L50 18' stroke='%230ECD00' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%230ECD00'/%3E%3C/svg%3E">
+  <meta property="og:title" content="ページが見つかりません | 壱眞工業">
+  <meta property="og:description" content="お探しのページは見つかりませんでした。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="壱眞工業">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- DEPLOY STEP: 公開URLが決まったら、og:image・og:url・canonical を絶対URL（https://〜）で追加する -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へスキップ</a>
+
+<!-- ===== HEADER（全ページ共通） ===== -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <img src="img/logo.webp" width="400" height="400" alt="" class="logo-icon">
+    <span class="logo-text">壱眞工業</span>
+  </a>
+  <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
+    <a href="service.html">事業内容</a>
+    <a href="works.html">施工実績</a>
+    <a href="company.html">会社案内</a>
+    <a href="recruit.html">採用情報</a>
+    <a href="contact.html" class="global-nav-contact">お問い合わせ</a>
+  </nav>
+  <a href="contact.html" class="header-contact">お問い合わせ</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="global-nav">
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-label">メニュー</span>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== 404：ページが見つからないとき ===== -->
+<section class="page-hero page-hero--company">
+  <div class="page-hero-inner">
+    <p class="page-hero-en">404 NOT FOUND</p>
+    <h1 class="page-hero-title">ページが<br>見つかりません</h1>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container container--narrow notfound">
+    <p class="page-lead">お探しのページは、移動または削除された可能性があります。<br>URLに間違いがないかご確認いただくか、下のリンクからお進みください。</p>
+    <a href="index.html" class="contact-btn">トップページへ戻る</a>
+    <ul class="notfound-links">
+      <li><a href="service.html">事業内容</a></li>
+      <li><a href="works.html">施工実績</a></li>
+      <li><a href="company.html">会社案内</a></li>
+      <li><a href="recruit.html">採用情報</a></li>
+      <li><a href="contact.html">お問い合わせ</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER（全ページ共通） ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <a href="index.html" class="logo">
+        <img src="img/logo.webp" width="400" height="400" alt="" class="logo-icon">
+        <span class="logo-text">壱眞工業</span>
+      </a>
+      <span class="footer-logo-sub">ISSHIN KOGYO</span>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="index.html">トップ</a>
+      <a href="service.html">事業内容</a>
+      <a href="works.html">施工実績</a>
+      <a href="company.html">会社案内</a>
+      <a href="recruit.html">採用情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <address class="footer-address">
+      〒000-0000<br>
+      ○○県○○市○○町0-0-0<br>
+      TEL: <a href="tel:000-0000-0000">000-0000-0000</a>
+    </address>
+  </div>
+  <div class="footer-bottom">
+    <small class="footer-copy">© 2026 壱眞工業 All Rights Reserved.</small>
+    <nav class="footer-policy" aria-label="規約"><a href="privacy.html">プライバシーポリシー</a></nav>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

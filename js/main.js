@@ -114,7 +114,7 @@
     // 各セクションの見出し：スクロールで1文字ずつ現れる
     document.querySelectorAll(
       '.section-title, .contact-title, .message-heading, .service-detail-title,' +
-      '.feature-left-text h2, .strengths-left h2, .job-left h3'
+      '.feature-left-text h2, .strengths-left h2, .job-left h3, .strength-title'
     ).forEach(function (el) {
       splitChars(el);
       el.classList.add('anim-chars');
@@ -135,7 +135,7 @@
     // リスト・表・フォーム：上から順番に現れる
     document.querySelectorAll(
       '.service-list, .flow-steps, .info-table tbody, .history-list, .faq,' +
-      '.schedule-items, .strengths-tags, .contact-form, .news-items'
+      '.schedule-items, .strengths-tags, .contact-form, .news-items, .strength-list'
     ).forEach(function (el) {
       Array.from(el.children).forEach(function (child, i) {
         child.classList.add('stagger-item');
@@ -334,7 +334,10 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      const fields = Array.from(form.querySelectorAll('input, select, textarea'));
+      // 見えない欄（迷惑メール対策）に入力があれば、自動プログラムとみなして何もしない
+      const hp = form.querySelector('input[name="website"]');
+      if (hp && hp.value) return;
+      const fields = Array.from(form.querySelectorAll('input:not([name="website"]), select, textarea'));
       let firstInvalid = null;
       fields.forEach(function (field) {
         const ok = field.checkValidity();

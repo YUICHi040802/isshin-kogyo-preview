@@ -37,6 +37,11 @@
 html, body {
   overflow-x: clip;
 }
+/* HTMLに書いた画像の縦横サイズは「場所取り」のためだけに使い、
+   表示の大きさは今まで通りCSSと画像本来の比率で決める（読み込み中のガタつき防止） */
+img {
+  height: auto;
+}
 html {
   scroll-behavior: smooth;
 }
@@ -45,7 +50,7 @@ body {
   background: #0e0e0e;
   color: #e8e8e8;
   font-family: "Noto Sans JP", sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
     font-feature-settings: "palt";
       letter-spacing: 0.05rem;
@@ -191,7 +196,7 @@ html.js-reveal .weld-seam {
 .tame-footer-nav a {
   color: #666;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 12px;
   transition: color 0.2s;
 }
 .tame-footer-nav a:hover {
@@ -208,7 +213,7 @@ html.js-reveal .weld-seam {
   align-items: center;
   gap: 12px;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   margin-bottom: 16px;
@@ -299,7 +304,7 @@ header nav a:hover {
   background: #0ECD00;
   color: #000;
   padding: 8px 20px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-decoration: none;
@@ -371,7 +376,7 @@ header nav a:hover {
 }
 .hero-sub {
   color: #ffffff;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   margin-bottom: 20px;
@@ -419,6 +424,70 @@ header nav a:hover {
   padding-left: 5px;
   color: #e8e8e8;
 }
+/* ----- ファーストビュー：事業内容の一言と行動ボタン ----- */
+.hero {
+  padding-bottom: 120px;
+}
+.hero-lead {
+  margin-top: 40px;
+  color: #e8e8e8;
+  font-size: 18px;
+  line-height: 1.9;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 32px;
+}
+.hero-btn-sub {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.hero-btn-sub:hover {
+  color: #0ECD00;
+}
+/* パソコン：画面の高さが低いノートPCでも、ボタンまで最初の画面に収める */
+@media (min-width: 901px) {
+  .hero-company-name {
+    font-size: clamp(160px, 27vh, 300px);
+  }
+  .hero-tagline {
+    margin-top: clamp(140px, 24vh, 250px);
+  }
+  .hero-lead {
+    margin-top: 28px;
+  }
+}
+/* スマホ：社名の文字が画面からはみ出さない大きさにする */
+@media (max-width: 900px) {
+  .hero-title {
+    flex-direction: column;
+  }
+  .hero-company-name {
+    font-size: clamp(88px, 30vw, 220px);
+    left: -8px;
+  }
+  .hero-tagline {
+    margin-top: 24px;
+    font-size: 20px;
+    padding-left: 0;
+  }
+  .hero-lead {
+    font-size: 16px;
+  }
+  .hero-lead br {
+    display: none;
+  }
+}
 .hero-scroll {
   position: absolute;
   bottom: 40px;
@@ -427,7 +496,7 @@ header nav a:hover {
   align-items: center;
   gap: 12px;
   color: #888;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
 }
 @media (max-width: 900px) {
@@ -468,7 +537,7 @@ header nav a:hover {
   background: #e8e8e8;
   color: #000;
   padding: 3px 12px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   font-style: italic;
   letter-spacing: 0.15em;
@@ -492,7 +561,7 @@ header nav a:hover {
 }
 .news-item time {
   color: #ffffff;
-  font-size: 11px;
+  font-size: 12px;
 }
 .news-item a {
   color: #888;
@@ -712,7 +781,7 @@ header nav a:hover {
   letter-spacing: 0.05em;
 }
 .work-card-cat {
-  font-size: 10px;
+  font-size: 12px;
   color: #c8a84b;
   margin-top: 2px;
 }
@@ -787,7 +856,7 @@ header nav a:hover {
 }
 .team-text p {
   color: #888;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 2;
   margin-bottom: 32px;
 }
@@ -801,7 +870,7 @@ header nav a:hover {
   background: #0ECD00;
   color: #000;
   padding: 14px 36px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-decoration: none;
@@ -833,7 +902,7 @@ header nav a:hover {
 }
 .contact-sub {
   color: #888;
-  font-size: 13px;
+  font-size: 16px;
   margin-bottom: 48px;
   padding-left: 10px;
 }
@@ -842,7 +911,7 @@ header nav a:hover {
   background: #0ECD00;
   color: #000;
   padding: 18px 56px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-decoration: none;
@@ -910,8 +979,8 @@ footer {
   margin-top: 8px;
   margin-left: 46px;
   font-family: "Noto Sans JP", sans-serif;
-  font-size: 11px;
-  color: #555;
+  font-size: 12px;
+  color: #8a8a8a;
 }
 
 .footer-nav {
@@ -923,7 +992,7 @@ footer {
 .footer-nav a {
   color: #888;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   transition: color 0.2s;
 }
@@ -933,7 +1002,7 @@ footer {
 
 .footer-address {
   color: #888;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 2;
   text-align: right;
 }
@@ -953,8 +1022,8 @@ footer {
 }
 
 .footer-copy {
-  color: #444;
-  font-size: 10px;
+  color: #8a8a8a;
+  font-size: 12px;
   letter-spacing: 0.1em;
 }
 
@@ -1023,8 +1092,8 @@ footer {
 }
 
 .footer-policy a {
-  color: #444;
-  font-size: 10px;
+  color: #8a8a8a;
+  font-size: 12px;
   text-decoration: none;
   letter-spacing: 0.08em;
   transition: color 0.2s;
@@ -1038,7 +1107,7 @@ footer {
   background: #0ECD00;
   color: #000;
   padding: 8px 20px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-decoration: none;
@@ -1054,7 +1123,7 @@ footer {
   background: #0ECD00;
   color: #000;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   padding: 14px 28px;
   text-decoration: none;
@@ -1085,7 +1154,7 @@ footer {
 }
 .hero-tag {
   color: #0ECD00;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   margin-bottom: 28px;
@@ -1110,7 +1179,7 @@ footer {
   margin-bottom: 28px;
 }
 .hero-body {
-  font-size: 13px;
+  font-size: 16px;
   color: #999;
   line-height: 2;
   margin-bottom: 44px;
@@ -1135,7 +1204,7 @@ footer {
 .message-body {
   max-width: 640px;
   margin: 0 auto;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 2.4;
   color: #aaa;
   text-align: center;
@@ -1144,8 +1213,8 @@ footer {
 .message-sig {
   margin-top: 48px;
   text-align: right;
-  color: #666;
-  font-size: 13px;
+  color: #999;
+  font-size: 14px;
 }
 
 /* feature */
@@ -1200,7 +1269,7 @@ footer {
   align-items: center;
   gap: 12px;
   color: #0ECD00;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   margin-bottom: 24px;
@@ -1212,7 +1281,7 @@ footer {
   background: #0ECD00;
 }
 .feature-right p {
-  font-size: 14px;
+  font-size: 16px;
   color: #999;
   line-height: 2.2;
 }
@@ -1365,7 +1434,7 @@ footer {
   margin-bottom: 36px;
   font-style: italic;
 }
-.trengths-left h2 span {
+.strengths-left h2 span {
   font-size: 14px;
 
 }
@@ -1409,7 +1478,7 @@ footer {
   align-items: center;
   gap: 12px;
   color: #0ECD00;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   margin-bottom: 20px;
@@ -1427,7 +1496,7 @@ footer {
   margin-bottom: 24px;
 }
 .job-left p {
-  font-size: 14px;
+  font-size: 16px;
   color: #999;
   line-height: 2.2;
 }
@@ -1511,7 +1580,7 @@ header nav a[aria-current="page"] {
     transition: transform 0.3s var(--ease);
   }
   .menu-toggle-label {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 0.1em;
     line-height: 1;
   }
@@ -1570,7 +1639,7 @@ body.menu-open {
   z-index: 2;
   align-self: flex-start;
   color: #0ECD00;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -1604,7 +1673,7 @@ body.menu-open {
 }
 .text-link {
   color: #0ECD00;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -1653,7 +1722,7 @@ body.menu-open {
   align-items: center;
   gap: 12px;
   color: #0ECD00;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.35em;
   margin-bottom: 20px;
 }
@@ -1677,7 +1746,7 @@ body.menu-open {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 28px;
-  font-size: 11px;
+  font-size: 12px;
   color: #888;
 }
 .breadcrumb li + li::before {
@@ -1710,7 +1779,7 @@ body.menu-open {
 }
 .page-lead {
   color: #aaa;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 2.3;
 }
 @media (max-width: 900px) {
@@ -1767,7 +1836,7 @@ body.menu-open {
 }
 .service-detail-text {
   color: #aaa;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 2.2;
   margin-bottom: 28px;
 }
@@ -1780,7 +1849,7 @@ body.menu-open {
   padding: 12px 0 12px 22px;
   border-bottom: 1px solid #2a2a2a;
   color: #e8e8e8;
-  font-size: 14px;
+  font-size: 16px;
 }
 .service-list li::before {
   content: "";
@@ -1824,7 +1893,7 @@ body.menu-open {
 .flow-step-num {
   display: block;
   color: #0ECD00;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
   margin-bottom: 12px;
@@ -1837,7 +1906,7 @@ body.menu-open {
 }
 .flow-step p {
   color: #999;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.9;
 }
 @media (max-width: 1000px) {
@@ -1858,7 +1927,7 @@ body.menu-open {
   border: 1px solid #444;
   color: #e8e8e8;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   padding: 10px 20px;
   min-height: 44px;
   cursor: pointer;
@@ -1893,7 +1962,7 @@ body.menu-open {
   margin-top: 48px;
   text-align: right;
   color: #888;
-  font-size: 13px;
+  font-size: 14px;
 }
 .greeting-sig span {
   display: block;
@@ -1916,7 +1985,7 @@ body.menu-open {
   border-bottom: 1px solid #333;
   text-align: left;
   vertical-align: top;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 .info-table th {
@@ -1989,15 +2058,15 @@ body.menu-open {
   justify-content: center;
   border: 1px dashed #444;
   background: #0e0e0e;
-  color: #777;
-  font-size: 13px;
+  color: #999;
+  font-size: 14px;
   text-align: center;
   padding: 16px;
 }
 .access-text {
   margin-top: 24px;
   color: #ccc;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 2;
 }
 
@@ -2046,7 +2115,7 @@ body.menu-open {
 .faq-item p {
   padding: 0 16px 24px 40px;
   color: #aaa;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 2;
 }
 
@@ -2060,7 +2129,7 @@ body.menu-open {
 }
 .tel-box-label {
   color: #aaa;
-  font-size: 13px;
+  font-size: 14px;
 }
 .tel-box-number {
   display: inline-block;
@@ -2086,7 +2155,7 @@ body.menu-open {
   padding: 1px 6px;
   background: #0ECD00;
   color: #000;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   vertical-align: middle;
 }
@@ -2100,7 +2169,7 @@ body.menu-open {
   display: block;
   margin-bottom: 10px;
   color: #fff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 .form-row input,
@@ -2134,7 +2203,7 @@ body.menu-open {
   min-height: 1.8em;
   margin-bottom: 16px;
   color: #0ECD00;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 .form-status.is-error {
@@ -2254,7 +2323,7 @@ html.skip-opening .opening {
 }
 .opening-text {
   color: #888;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.4em;
   opacity: 0;
   animation: fadeUp 0.6s var(--ease) 0.6s forwards;
@@ -2271,7 +2340,9 @@ html.skip-opening .opening {
     animation: fadeUp 0.9s var(--ease) var(--hero-delay) both;
   }
   .hero-tagline,
-  .hero-body {
+  .hero-body,
+  .hero-lead,
+  .hero-actions {
     animation: fadeUp 1s var(--ease) calc(var(--hero-delay) + 0.8s) both;
   }
   .breadcrumb,
@@ -2432,4 +2503,165 @@ html.skip-opening .opening {
 
 .map-placeholder {
   position: relative;
+}
+
+
+/* ===== 選ばれる理由（トップページ） ===== */
+.strength-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+.strength-item {
+  background: #161616;
+  border-top: 3px solid #0ECD00;
+  padding: 36px 28px;
+}
+.strength-num {
+  display: block;
+  color: #0ECD00;
+  font-family: "Noto Serif JP", serif;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.strength-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.strength-item p {
+  color: #bbb;
+  font-size: 16px;
+  line-height: 1.9;
+}
+@media (max-width: 900px) {
+  .strength-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== お問い合わせフォーム：迷惑メール対策の見えない入力欄 =====
+   人には見えず、自動送信プログラムだけが入力してしまう欄。 */
+.form-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-privacy a {
+  color: #0ECD00;
+  text-decoration: underline;
+}
+
+/* ===== プライバシーポリシー ===== */
+.policy-body h2 {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 48px 0 16px;
+  padding-left: 14px;
+  border-left: 3px solid #0ECD00;
+}
+.policy-body p,
+.policy-body li {
+  color: #bbb;
+  font-size: 16px;
+  line-height: 2;
+}
+.policy-body p {
+  margin-bottom: 16px;
+}
+.policy-body ul {
+  padding-left: 1.4em;
+  margin-bottom: 16px;
+}
+.policy-body a {
+  color: #0ECD00;
+  text-decoration: underline;
+}
+.policy-date {
+  margin-top: 48px;
+  text-align: right;
+}
+
+/* ===== 404ページ ===== */
+.notfound .contact-btn {
+  margin-top: 32px;
+}
+.notfound-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 40px;
+}
+.notfound-links a {
+  color: #e8e8e8;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.notfound-links a:hover {
+  color: #0ECD00;
+}
+
+/* ===== 採用ページ：スマホでは2列の段組みを1列に並べ直す =====
+   （2列のままだと、文字が1行5文字ほどに潰れて読めなかった） */
+@media (max-width: 900px) {
+  .feature,
+  .strengths,
+  .job-section,
+  .schedule {
+    grid-template-columns: 1fr;
+  }
+  .feature {
+    min-height: 0;
+  }
+  .feature-left {
+    aspect-ratio: 4 / 3;
+  }
+  .feature-left-text {
+    padding: 24px;
+  }
+  .feature-right {
+    padding: 56px 24px;
+  }
+  .schedule {
+    padding: 70px 24px;
+    gap: 40px;
+  }
+  .strengths {
+    padding: 70px 24px 0;
+    gap: 40px;
+  }
+  .job-section {
+    min-height: 0;
+  }
+  .job-left {
+    padding: 56px 24px 32px;
+  }
+  .message {
+    padding: 80px 24px 90px;
+  }
+}
+
+/* ===== フッター下段：スマホでは著作権表示とポリシーを縦に並べる ===== */
+.footer-policy a {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .footer-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 12px;
+  }
 }
