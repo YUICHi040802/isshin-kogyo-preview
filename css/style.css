@@ -2711,3 +2711,14 @@ html.skip-opening .opening {
     height: 80%;
   }
 }
+
+/* ===== スマホのメニューが「事業内容」しか見えない不具合の修正 =====
+   ヘッダーのぼかし効果（backdrop-filter）や隠す動き（transform）があると、
+   メニューの大きさが画面全体ではなくヘッダー（高さ64px）基準になり、
+   1項目分しか表示されなかった。メニューを開いている間だけ両方を外す。 */
+.site-header.is-open {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: none;
+  background: #0a0a0a;
+}
