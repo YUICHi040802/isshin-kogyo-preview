@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 試作公開中は検索に出さない。本番公開時にこの行を削除する -->
+  <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.classList.add('js-reveal');</script>
+  <title>お知らせ | 壱眞工業</title>
+  <meta name="description" content="壱眞工業からのお知らせ。ホームページの更新、施工実績、採用情報などの最新情報をお届けします。">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0e0e'/%3E%3Cpath d='M14 40 L28 24 L36 34 L50 18' stroke='%230ECD00' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%230ECD00'/%3E%3C/svg%3E">
+  <meta property="og:title" content="お知らせ | 壱眞工業">
+  <meta property="og:description" content="壱眞工業からのお知らせ。ホームページの更新、施工実績、採用情報などの最新情報をお届けします。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="壱眞工業">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- DEPLOY STEP: 公開URLが決まったら、og:image・og:url・canonical を絶対URL（https://〜）で追加する -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へスキップ</a>
+
+<!-- ===== HEADER（全ページ共通） ===== -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <img src="img/logo.webp" width="400" height="400" alt="" class="logo-icon">
+    <span class="logo-text">壱眞工業</span>
+  </a>
+  <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
+    <a href="service.html">事業内容</a>
+    <a href="works.html">施工実績</a>
+    <a href="company.html">会社案内</a>
+    <a href="recruit.html">採用情報</a>
+    <a href="news.html" aria-current="page">お知らせ</a>
+    <a href="contact.html" class="global-nav-contact">お問い合わせ</a>
+  </nav>
+  <a href="contact.html" class="header-contact">お問い合わせ</a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="global-nav">
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-bar" aria-hidden="true"></span>
+    <span class="menu-toggle-label">メニュー</span>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero page-hero--news">
+  <div class="page-hero-inner">
+    <p class="page-hero-en">NEWS</p>
+    <h1 class="page-hero-title">お知らせ</h1>
+    <ol class="breadcrumb">
+      <li><a href="index.html">トップ</a></li>
+      <li aria-current="page">お知らせ</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== お知らせ一覧 =====
+     新しい記事は、一番上に <li class="news-entry">〜</li> のまとまりを1つ足す。
+     トップページの NEWS の帯（index.html）にも同じ見出しを1行足すこと。 -->
+<!-- 仮：記事の中身と日付は壱眞工業さんに確認して差し替える -->
+<section class="page-section">
+  <div class="container container--narrow">
+    <ul class="news-list reveal">
+      <li class="news-entry" id="news-site-open">
+        <div class="news-entry-meta">
+          <time datetime="2026-12">2026.12</time>
+          <span class="news-cat">お知らせ</span>
+        </div>
+        <h2 class="news-entry-title">ホームページを公開しました</h2>
+        <p class="news-entry-text">壱眞工業のホームページを公開しました。事業内容や施工実績、採用情報をご覧いただけます。工事のご相談・お見積りは、お電話またはお問い合わせフォームからお気軽にどうぞ。</p>
+      </li>
+      <li class="news-entry" id="news-works">
+        <div class="news-entry-meta">
+          <time datetime="2026-12">2026.12</time>
+          <span class="news-cat">施工実績</span>
+        </div>
+        <h2 class="news-entry-title">施工実績を掲載しました</h2>
+        <p class="news-entry-text">配管工事・溶接工事・鍛治製缶工事の施工事例を掲載しました。<a href="works.html">施工実績「俺のビード」はこちら</a></p>
+      </li>
+      <li class="news-entry" id="news-recruit">
+        <div class="news-entry-meta">
+          <time datetime="2026-12">2026.12</time>
+          <span class="news-cat">採用</span>
+        </div>
+        <h2 class="news-entry-title">採用情報を掲載しました</h2>
+        <p class="news-entry-text">一緒に働く仲間を募集しています。経験・資格は問いません。<a href="recruit.html">採用情報はこちら</a></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CONTACT CTA ===== -->
+<section class="contact reveal">
+  <div class="section-label">CONTACT</div>
+  <h2 class="contact-title">お気軽にご相談ください</h2>
+  <p class="contact-sub">工事のご相談・お見積りは無料です。</p>
+  <a href="contact.html" class="contact-btn">お問い合わせフォームへ</a>
+  <div class="contact-tel">
+    お電話でのお問い合わせ
+    <a href="tel:000-0000-0000">000-0000-0000</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER（全ページ共通） ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <a href="index.html" class="logo">
+        <img src="img/logo.webp" width="400" height="400" alt="" class="logo-icon">
+        <span class="logo-text">壱眞工業</span>
+      </a>
+      <span class="footer-logo-sub">ISSHIN KOGYO</span>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="index.html">トップ</a>
+      <a href="service.html">事業内容</a>
+      <a href="works.html">施工実績</a>
+      <a href="company.html">会社案内</a>
+      <a href="recruit.html">採用情報</a>
+      <a href="news.html">お知らせ</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <address class="footer-address">
+      〒000-0000<br>
+      ○○県○○市○○町0-0-0<br>
+      TEL: <a href="tel:000-0000-0000">000-0000-0000</a>
+    </address>
+  </div>
+  <div class="footer-bottom">
+    <small class="footer-copy">© 2026 壱眞工業 All Rights Reserved.</small>
+    <nav class="footer-policy" aria-label="規約"><a href="privacy.html">プライバシーポリシー</a></nav>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

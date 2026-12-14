@@ -135,7 +135,7 @@
     // リスト・表・フォーム：上から順番に現れる
     document.querySelectorAll(
       '.service-list, .flow-steps, .info-table tbody, .history-list, .faq,' +
-      '.schedule-items, .strengths-tags, .contact-form, .news-items, .strength-list'
+      '.schedule-items, .strengths-tags, .contact-form, .news-items, .strength-list, .news-list'
     ).forEach(function (el) {
       Array.from(el.children).forEach(function (child, i) {
         child.classList.add('stagger-item');

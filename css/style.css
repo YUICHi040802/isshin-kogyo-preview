@@ -1706,6 +1706,7 @@ body.menu-open {
 .page-hero--works   { background-image: url("../img/jarmoluk-welding-2819146_1920.webp"); }
 .page-hero--company { background-image: url("../img/hero-bg.webp"); }
 .page-hero--contact { background-image: url("../img/about-haikan.webp"); }
+.page-hero--news    { background-image: url("../img/team-img.webp"); }
 @media (max-width: 900px) {
   .page-hero {
     padding: 130px 24px 60px;
@@ -2721,4 +2722,80 @@ html.skip-opening .opening {
   backdrop-filter: none;
   transform: none;
   background: #0a0a0a;
+}
+
+/* ===== お知らせ（news.html） ===== */
+.news-list {
+  list-style: none;
+  border-top: 1px solid #2a2a2a;
+}
+.news-entry {
+  padding: 36px 0;
+  border-bottom: 1px solid #2a2a2a;
+  scroll-margin-top: 90px;
+}
+.news-entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.news-entry-meta time {
+  color: #0ECD00;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.news-cat {
+  border: 1px solid #555;
+  color: #ccc;
+  font-size: 12px;
+  padding: 2px 10px;
+  letter-spacing: 0.08em;
+}
+.news-entry-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.news-entry-text {
+  color: #bbb;
+  font-size: 16px;
+  line-height: 2;
+}
+.news-entry-text a {
+  color: #0ECD00;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* トップの NEWS の帯：右端に「一覧を見る」 */
+.news-more {
+  margin-left: auto;
+  flex: none;
+  color: #e8e8e8;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.news-more:hover {
+  color: #0ECD00;
+}
+@media (max-width: 600px) {
+  .news-ticker {
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    gap: 8px 16px;
+  }
+  .news-items {
+    order: 3;
+    flex-basis: 100%;
+  }
 }
