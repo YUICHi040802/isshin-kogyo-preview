@@ -518,7 +518,9 @@ header nav a:hover {
 /* ファーストビュー右下の「SCROLL」表示：縦書きの文字＋縦線を緑の光が流れ落ちる */
 .hero-scroll {
   position: absolute;
-  bottom: 0;
+  /* ヒーローが画面より縦に長くても、表示は常に「最初の画面の下端」にそろえる */
+  bottom: calc(100% - 100vh);
+  bottom: calc(100% - 100svh);
   right: 48px;
   z-index: 2;
   display: flex;
