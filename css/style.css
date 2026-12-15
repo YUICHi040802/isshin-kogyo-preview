@@ -1,9 +1,10 @@
 @keyframes scrollLine {
   0% {
-    left: -100%;
+    transform: translateY(-100%);
   }
+  55%,
   100% {
-    left: 100%;
+    transform: translateY(100%);
   }
 }
 @keyframes emberDrift {
@@ -52,10 +53,36 @@ body {
   font-family: "Noto Sans JP", sans-serif;
   font-size: 16px;
   line-height: 1.8;
-    font-feature-settings: "palt";
-      letter-spacing: 0.05rem;
-
-
+  letter-spacing: 0.05em;
+}
+/* ボタンや入力欄は、ブラウザの初期設定ではサイトの書体を引き継がないため、
+   ここで明示的に引き継がせる（英語用の書体 Arial で表示されるのを防ぐ） */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+/* palt（プロポーショナルメトリクス）：句読点・かっこ・かなの余白を詰めて、
+   1文字ずつの間隔を自然にそろえる。
+   「見出し」と「ボタン」だけに使い、説明文などの本文には使わない（本文は読みやすさ優先）。
+   見出しやボタンを新しく作ったら、ここにクラス名を足す */
+h1, h2, h3, h4, h5, h6,
+.work-card-title,
+.schedule-label-box,
+button,
+.contact-btn,
+.btn-green,
+.btn-contact,
+.team-btn,
+.hero-btn-sub,
+.header-contact,
+.works-all,
+.works-filter-btn,
+.menu-toggle,
+header nav a {
+  font-feature-settings: "palt";
 }
 
 .skip-link {
@@ -488,38 +515,48 @@ header nav a:hover {
     display: none;
   }
 }
+/* ファーストビュー右下の「SCROLL」表示：縦書きの文字＋縦線を緑の光が流れ落ちる */
 .hero-scroll {
   position: absolute;
-  bottom: 40px;
-  left: 80px;
+  bottom: 0;
+  right: 48px;
+  z-index: 2;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  color: #888;
-  font-size: 12px;
-  letter-spacing: 0.2em;
+  gap: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  letter-spacing: 0.3em;
 }
-@media (max-width: 900px) {
-  .hero-scroll {
-    left: 24px;
-  }
+.hero-scroll-text {
+  writing-mode: vertical-rl;
+  margin-bottom: -0.3em; /* 最後の文字の後ろの余白を打ち消して、線との間隔を整える */
 }
 .hero-scroll-line {
-  width: 60px;
-  height: 1px;
-  background: #888;
+  width: 1px;
+  height: 96px;
+  background: rgba(255, 255, 255, 0.22);
   position: relative;
   overflow: hidden;
 }
 .hero-scroll-line::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: #ffffff;
-  animation: scrollLine 2s ease-in-out infinite;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, var(--accent) 60%, #ffffff);
+  transform: translateY(-100%);
+  animation: scrollLine 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (max-width: 900px) {
+  .hero-scroll {
+    right: 20px;
+    font-size: 10px;
+    gap: 10px;
+  }
+  .hero-scroll-line {
+    height: 64px;
+  }
 }
 
 .news-ticker {
@@ -2798,4 +2835,9 @@ html.skip-opening .opening {
     order: 3;
     flex-basis: 100%;
   }
+}
+
+/* 施工実績の絞り込みボタンは別の指定（font: inherit）で palt が外れるため、ここで付け直す */
+.works-filter .works-filter-btn {
+  font-feature-settings: "palt";
 }
