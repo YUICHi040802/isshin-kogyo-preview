@@ -1728,6 +1728,23 @@ body.menu-open {
   line-height: 2.4;
   margin-bottom: 40px;
 }
+/* メッセージ欄の白筆ロゴ：文章の締めくくりに署名のように置く */
+.top-message-logo {
+  display: block;
+  width: min(560px, 100%);
+  height: auto;
+  margin: 0 0 48px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 筆で書くように、左から右へ現れる */
+  html.js-reveal .top-message .top-message-logo {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.5s;
+  }
+  html.js-reveal .top-message.in .top-message-logo {
+    clip-path: inset(0 0 0 0);
+  }
+}
 .text-link {
   color: #0ECD00;
   font-size: 14px;
