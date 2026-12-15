@@ -468,19 +468,34 @@ header nav a:hover {
   gap: 16px 32px;
   margin-top: 32px;
 }
+/* 「施工実績を見る」：白い実線の四角で囲ったボタン（緑ボタンと同じ高さ） */
 .hero-btn-sub {
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  padding: 17px 40px; /* 枠線1px分を引いて、緑ボタンと高さをそろえる */
+  border: 1px solid #fff;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 12px;
+  transition: background 0.25s, color 0.25s;
 }
-.hero-btn-sub:hover {
-  color: #0ECD00;
+.hero-btn-sub:hover,
+.hero-btn-sub:focus-visible {
+  background: #fff;
+  color: #0e0e0e;
+}
+/* スマホ：縦に並んだ2つのボタンの幅をそろえる */
+@media (max-width: 900px) {
+  .hero-actions > a {
+    box-sizing: border-box;
+    min-width: 250px;
+    justify-content: center;
+    text-align: center;
+  }
 }
 /* パソコン：画面の高さが低いノートPCでも、ボタンまで最初の画面に収める */
 @media (min-width: 901px) {
