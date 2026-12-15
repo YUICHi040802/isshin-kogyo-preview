@@ -567,6 +567,9 @@ header nav a:hover {
 }
 @media (max-width: 900px) {
   .hero-scroll {
+    /* スマホはブラウザのバーを除いた高さだと上に寄りすぎるので、画面全体の下端にそろえる */
+    bottom: calc(100% - 100vh);
+    bottom: calc(100% - 100lvh);
     right: 20px;
     font-size: 10px;
     gap: 10px;
