@@ -216,10 +216,10 @@
       ? Array.from(document.querySelectorAll('.service-detail-img img, .feature-left img'))
       : [];
     const pageHero = canAnimate ? document.querySelector('.page-hero') : null;
-    // 選ばれる理由：背景の英字と方眼を、スクロールに合わせて違う速さで動かす（奥行き）
+    // 選ばれる理由：背景の英字とグランジ質感を、スクロールに合わせて違う速さで動かす（奥行き）
     const strength = canAnimate ? document.querySelector('.strength') : null;
     const strengthText = strength ? strength.querySelector('.strength-bg-text') : null;
-    const strengthGrid = strength ? strength.querySelector('.strength-grid') : null;
+    const strengthGrid = strength ? strength.querySelector('.strength-grunge') : null;
 
     let lastY = window.scrollY;
     let ticking = false;
