@@ -216,6 +216,10 @@
       ? Array.from(document.querySelectorAll('.service-detail-img img, .feature-left img'))
       : [];
     const pageHero = canAnimate ? document.querySelector('.page-hero') : null;
+    // 選ばれる理由：背景の英字と方眼を、スクロールに合わせて違う速さで動かす（奥行き）
+    const strength = canAnimate ? document.querySelector('.strength') : null;
+    const strengthText = strength ? strength.querySelector('.strength-bg-text') : null;
+    const strengthGrid = strength ? strength.querySelector('.strength-grid') : null;
 
     let lastY = window.scrollY;
     let ticking = false;
@@ -245,6 +249,17 @@
         img.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0) scale(1.15)';
       });
 
+      if (strength && strengthText) {
+        const r = strength.getBoundingClientRect();
+        if (r.top < vh * 1.1) strength.classList.add('is-near');
+        if (r.bottom > 0 && r.top < vh) {
+          // セクションが画面に入ってから出るまでの進み具合（0〜1）
+          const t = (vh - r.top) / (vh + r.height);
+          strengthText.style.setProperty('--bg-x', ((0.45 - t) * vh * 0.9).toFixed(1) + 'px');
+          if (strengthGrid) strengthGrid.style.setProperty('--grid-y', ((t - 0.5) * -80).toFixed(1) + 'px');
+        }
+      }
+
       if (pageHero && y < vh * 1.2) {
         pageHero.style.backgroundPositionY = 'calc(50% + ' + (y * 0.35).toFixed(1) + 'px)';
       }
@@ -260,6 +275,25 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     frame();
+  })();
+
+  /* ===== 選ばれる理由のカード：マウスの位置に合わせて少し傾く =====
+     マウスで操作できる端末だけ。スマホ・動きを減らす設定では何もしない。 */
+  (function () {
+    if (!canAnimate || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.strength-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (y * -8).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.removeProperty('--ry');
+        card.style.removeProperty('--rx');
+      });
+    });
   })();
 
   /* ===== スマホ用メニュー（全ページ共通） ===== */

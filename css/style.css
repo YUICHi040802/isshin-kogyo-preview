@@ -2582,17 +2582,121 @@ html.skip-opening .opening {
 
 
 /* ===== 選ばれる理由（トップページ） ===== */
+.strength {
+  position: relative;
+  overflow: hidden;
+  background: #090909;
+}
+.strength > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- 背景：3つの層を重ねて奥行きを出す --- */
+.strength-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* 1. 図面の方眼紙のような細い線（中央だけ見えて、端はぼかして消す） */
+.strength-grid {
+  position: absolute;
+  inset: -80px 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 20%, transparent 75%);
+  transform: translate3d(0, var(--grid-y, 0px), 0);
+}
+/* 2. カードの後ろでぼんやり光る緑（溶接の光のイメージ） */
+.strength-glow {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(1100px, 120vw);
+  height: 520px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(14, 205, 0, 0.16), rgba(14, 205, 0, 0.04) 45%, transparent 70%);
+  filter: blur(20px);
+}
+/* 3. スクロールに合わせて横に動く、縁取りだけの大きな英字 */
+.strength-bg-text {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  white-space: nowrap;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(110px, 17vw, 260px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+  transform: translate3d(var(--bg-x, 0px), 0, 0);
+}
+
+/* --- カード --- */
 .strength-list {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 16px;
+  gap: 28px;
+  margin-top: 40px;
+  counter-reset: strength;
 }
 .strength-item {
-  background: #161616;
-  border-top: 3px solid #0ECD00;
-  padding: 36px 28px;
+  counter-increment: strength;
+  perspective: 1000px;
+}
+.strength-card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  padding: 44px 32px 48px;
+  background: linear-gradient(160deg, rgba(36, 36, 36, 0.92), rgba(16, 16, 16, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.9);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s;
+  will-change: transform;
+}
+/* 上の緑の線：カードが出たあと、左から右へ引かれる */
+.strength-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0ECD00;
+  box-shadow: 0 0 14px rgba(14, 205, 0, 0.7);
+  transform-origin: left;
+}
+/* 右下に薄く大きな番号（すかし） */
+.strength-card::after {
+  content: "0" counter(strength);
+  position: absolute;
+  right: -6px;
+  bottom: -34px;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: 150px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(14, 205, 0, 0.18);
+  pointer-events: none;
+}
+.strength-card > * {
+  position: relative;
+  z-index: 1;
+}
+.strength-item:hover .strength-card {
+  --lift: -10px;
+  border-color: rgba(14, 205, 0, 0.45);
+  box-shadow: 0 0 0 1px rgba(14, 205, 0, 0.25), 0 40px 80px -24px rgba(14, 205, 0, 0.28);
 }
 .strength-num {
   display: block;
@@ -2609,7 +2713,7 @@ html.skip-opening .opening {
   font-weight: 700;
   margin-bottom: 14px;
 }
-.strength-item p {
+.strength-card p {
   color: #bbb;
   font-size: 16px;
   line-height: 1.9;
@@ -2617,6 +2721,59 @@ html.skip-opening .opening {
 @media (max-width: 900px) {
   .strength-list {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .strength-card {
+    padding: 36px 24px 40px;
+  }
+  .strength-card::after {
+    font-size: 120px;
+  }
+}
+
+/* --- 出てくる動き：カードが下から1枚ずつ、勢いよく起き上がる --- */
+@media (prefers-reduced-motion: no-preference) {
+  .strength-list.anim-stagger > .stagger-item {
+    opacity: 0;
+    transform: translateY(140px) rotateX(-38deg) scale(0.86);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 0.5s var(--ease),
+      transform 1.1s cubic-bezier(0.34, 1.45, 0.64, 1);
+    transition-delay: calc(var(--si) * 0.18s + 0.15s);
+  }
+  .strength-list.anim-stagger.in > .stagger-item {
+    opacity: 1;
+    transform: none;
+  }
+  .strength-list.anim-stagger .strength-card::before {
+    transform: scaleX(0);
+    transition: transform 0.9s var(--ease);
+    transition-delay: calc(var(--si) * 0.18s + 0.75s);
+  }
+  .strength-list.anim-stagger.in .strength-card::before {
+    transform: scaleX(1);
+  }
+  /* 出てくる瞬間、カード全体に溶接の光のようなきらめきが走る */
+  .strength-list.anim-stagger .strength-card {
+    background-image:
+      linear-gradient(105deg, transparent 35%, rgba(14, 205, 0, 0.18) 48%, rgba(255, 255, 255, 0.12) 50%, transparent 62%),
+      linear-gradient(160deg, rgba(36, 36, 36, 0.92), rgba(16, 16, 16, 0.96));
+    background-size: 250% 100%, 100% 100%;
+    background-position: 130% 0, 0 0;
+    background-repeat: no-repeat;
+  }
+  .strength-list.anim-stagger.in .strength-card {
+    background-position: -60% 0, 0 0;
+    transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s, background-position 1.2s var(--ease) calc(var(--si) * 0.18s + 0.7s);
+  }
+  /* 背景の英字は、セクションに入ると右からすべり込む */
+  .strength-bg-text {
+    opacity: 0;
+    transition: opacity 1.2s var(--ease);
+  }
+  .strength.is-near .strength-bg-text {
+    opacity: 1;
   }
 }
 
