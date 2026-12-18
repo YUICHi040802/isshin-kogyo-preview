@@ -2581,13 +2581,23 @@ html.skip-opening .opening {
 }
 
 
-/* ===== 選ばれる理由（トップページ） ===== */
+/* ===== 選ばれる理由（トップページ） =====
+   参考：dono.co.jp のサービス欄。
+   - パソコン（.is-pin）：セクションを画面に固定し、スクロールで1項目ずつ開く
+   - スマホ・動きを減らす設定（.is-flow）：全項目を縦に並べ、スクロールに合わせて写真が現れる
+   - JSが動かないとき：全項目を開いた状態でそのまま読める */
 .strength {
+  --st-c: 9vh;            /* 閉じた行の高さ */
+  --st-head: 64px;        /* 固定ヘッダーの高さ */
   position: relative;
-  overflow: hidden;
   background: radial-gradient(ellipse at 50% 35%, #1a1a1a, #080808 75%);
+  overflow-x: clip;       /* hidden だと画面固定（sticky）が効かなくなるため clip を使う */
 }
-.strength > .container {
+.st-pin {
+  position: relative;
+  padding: 110px 80px;
+}
+.st-pin > :not(.strength-bg) {
   position: relative;
   z-index: 1;
 }
@@ -2644,164 +2654,376 @@ html.skip-opening .opening {
   background: radial-gradient(ellipse at center, rgba(14, 205, 0, 0.16), rgba(14, 205, 0, 0.04) 45%, transparent 70%);
   filter: blur(20px);
 }
-/* 3. スクロールに合わせて横に動く、縁取りだけの大きな英字 */
-.strength-bg-text {
-  position: absolute;
-  top: 24px;
-  left: 0;
-  white-space: nowrap;
+
+/* --- 見出し：左に日本語、右に大きな英字 --- */
+.st-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: clamp(32px, 4vw, 64px);
+}
+.st-head .section-title {
+  margin-bottom: 0;
+}
+.st-big {
   font-family: "Noto Serif JP", serif;
-  font-weight: 900;
   font-style: italic;
-  font-size: clamp(110px, 17vw, 260px);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.1);
-  /* 文字の線を所々かすれさせて、使い込んだ刻印のように見せる */
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.036' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 3.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.036' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 3.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  -webkit-mask-size: 500px 500px;
-  mask-size: 500px 500px;
-  transform: translate3d(var(--bg-x, 0px), 0, 0);
+  font-weight: 900;
+  font-size: clamp(56px, 7.6vw, 140px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: #fff;
+  white-space: nowrap;
 }
 
-/* --- カード --- */
-.strength-list {
+/* --- 行 --- */
+.st-list {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 40px;
-  counter-reset: strength;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
-.strength-item {
-  counter-increment: strength;
-  perspective: 1000px;
-}
-.strength-card {
+.st-row {
   position: relative;
-  height: 100%;
-  overflow: hidden;
-  padding: 44px 32px 48px;
-  background: linear-gradient(160deg, rgba(36, 36, 36, 0.92), rgba(16, 16, 16, 0.96));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.9);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
-  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s;
-  will-change: transform;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.7s;
 }
-/* 上の緑の線：カードが出たあと、左から右へ引かれる */
-.strength-card::before {
+.st-row.is-open,
+.st-row.is-on {
+  background: rgba(255, 255, 255, 0.045);
+}
+/* 開いている行の下線：読み進めた分だけ緑の線が伸びる */
+.st-row::after {
   content: "";
   position: absolute;
-  top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  bottom: -1px;
+  height: 1px;
   background: #0ECD00;
-  box-shadow: 0 0 14px rgba(14, 205, 0, 0.7);
+  box-shadow: 0 0 10px rgba(14, 205, 0, 0.6);
+  transform: scaleX(var(--sl, 0));
   transform-origin: left;
 }
-/* 右下に薄く大きな番号（すかし） */
-.strength-card::after {
-  content: "0" counter(strength);
-  position: absolute;
-  right: -6px;
-  bottom: -34px;
+.st-grid {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: start;
+}
+.st-no {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 34px;
   font-family: "Noto Serif JP", serif;
-  font-weight: 900;
-  font-size: 150px;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(14, 205, 0, 0.18);
-  pointer-events: none;
-}
-.strength-card > * {
-  position: relative;
-  z-index: 1;
-}
-.strength-item:hover .strength-card {
-  --lift: -10px;
-  border-color: rgba(14, 205, 0, 0.45);
-  box-shadow: 0 0 0 1px rgba(14, 205, 0, 0.25), 0 40px 80px -24px rgba(14, 205, 0, 0.28);
-}
-.strength-num {
-  display: block;
-  color: #0ECD00;
-  font-family: "Noto Serif JP", serif;
-  font-size: 32px;
-  font-weight: 900;
-  line-height: 1;
-  margin-bottom: 20px;
-}
-.strength-title {
-  color: #fff;
-  font-size: 20px;
+  font-size: 13px;
   font-weight: 700;
-  margin-bottom: 14px;
+  letter-spacing: 0.08em;
+  color: #777;
+  transition: color 0.5s;
 }
-.strength-card p {
-  color: #bbb;
-  font-size: 16px;
-  line-height: 1.9;
+.st-row.is-open .st-no,
+.st-row.is-on .st-no {
+  color: #0ECD00;
 }
-@media (max-width: 900px) {
-  .strength-list {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .strength-card {
-    padding: 36px 24px 40px;
-  }
-  .strength-card::after {
-    font-size: 120px;
-  }
+.st-name {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+}
+.st-name button {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  width: 100%;
+  padding: 26px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: clamp(24px, 2.4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #777;
+  cursor: pointer;
+  transition: color 0.5s;
+}
+.st-name small {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.5s, transform 0.6s var(--ease);
+}
+.st-row.is-open .st-name button,
+.st-row.is-on .st-name button,
+.st-name button:hover {
+  color: #fff;
+}
+.st-row.is-open .st-name small,
+.st-row.is-on .st-name small,
+.st-name button:hover small {
+  opacity: 0.6;
+  transform: none;
+}
+.st-name button:focus-visible {
+  outline: 2px solid #0ECD00;
+  outline-offset: 4px;
 }
 
-/* --- 出てくる動き：カードが下から1枚ずつ、勢いよく起き上がる --- */
-@media (prefers-reduced-motion: no-preference) {
-  .strength-list.anim-stagger > .stagger-item {
-    opacity: 0;
-    transform: translateY(140px) rotateX(-38deg) scale(0.86);
-    transform-origin: 50% 100%;
-    transition:
-      opacity 0.5s var(--ease),
-      transform 1.1s cubic-bezier(0.34, 1.45, 0.64, 1);
-    transition-delay: calc(var(--si) * 0.18s + 0.15s);
+/* --- 開いたときの中身：左に文章、右に写真3枚 --- */
+.st-panel {
+  grid-column: 2;
+  grid-row: 2;
+}
+.st-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  padding: 0 0 32px;
+}
+.st-txt {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.st-b {
+  max-width: 27em;
+  color: #e8e8e8;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.9;
+}
+.st-en {
+  max-width: 40em;
+  margin-top: 16px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.st-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.st-tags li {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #bbb;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.st-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  min-height: 44px;
+  color: #0ECD00;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+.st-more svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s var(--ease);
+}
+.st-more:hover svg {
+  transform: translateX(6px);
+}
+.st-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  justify-self: end;
+}
+.st-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #1a1a1a;
+}
+.st-img--0 {
+  grid-column: 1 / -1;
+}
+.st-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== パソコン：画面に固定してスクロールで切り替える（main.js が .is-pin を付ける） ===== */
+.strength.is-pin {
+  height: calc(100vh + var(--st-n, 3) * 90vh);
+}
+.strength.is-pin .st-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: calc(var(--st-head) + 4vh) 80px 4vh;
+}
+.strength.is-pin .st-head {
+  flex: 0 0 auto;
+  padding-bottom: 3vh;
+}
+.strength.is-pin .st-big {
+  font-size: min(7.6vw, 12.5vh);
+}
+.strength.is-pin .st-list {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+/* 行は重ねて置き、main.js が計算した位置（--y）へ動かす */
+.strength.is-pin .st-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--st-c);
+  overflow: hidden;
+  transform: translate3d(0, var(--y, 0px), 0);
+  transition: height 0.75s var(--ease), transform 0.75s var(--ease), background 0.6s;
+}
+.strength.is-pin .st-row.is-open {
+  height: var(--st-open, 60vh);
+}
+.strength.is-pin .st-grid {
+  height: 100%;
+  grid-template-rows: var(--st-c) minmax(0, 1fr);
+}
+.strength.is-pin .st-no {
+  padding-top: 0;
+  align-self: center;
+}
+.strength.is-pin .st-name button {
+  height: var(--st-c);
+  padding: 0;
+  align-items: center;
+  font-size: min(2.4vw, 4.2vh);
+}
+.strength.is-pin .st-panel {
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.strength.is-pin .st-row.is-open .st-panel {
+  opacity: 1;
+  transition: opacity 0.5s 0.15s;
+}
+.strength.is-pin .st-body {
+  height: 100%;
+  padding: 1vh 0 3vh;
+}
+.strength.is-pin .st-imgs {
+  /* 開いた行の高さに写真3枚が収まる幅にする（写真の縦の合計 ≒ 幅 × 0.84） */
+  width: min(100%, calc((var(--st-open, 60vh) - var(--st-c) - 5vh) / 0.85));
+}
+/* 写真：大きい1枚は上から下へ幕が開くように、小さい2枚は少し遅れて浮かび上がる */
+.strength.is-pin .st-img {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s var(--ease), transform 0.75s var(--ease);
+}
+.strength.is-pin .st-img--0 {
+  clip-path: inset(0 0 100% 0);
+  transition: opacity 0.6s var(--ease), transform 0.75s var(--ease), clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.strength.is-pin .st-img--1 { transition-delay: 0.08s; }
+.strength.is-pin .st-img--2 { transition-delay: 0.16s; }
+.strength.is-pin .st-row.is-open .st-img {
+  opacity: 1;
+  transform: none;
+}
+.strength.is-pin .st-row.is-open .st-img--0 {
+  clip-path: inset(0);
+}
+.strength.is-pin .st-img img {
+  transform: scale(1.12);
+  transition: transform 1.4s var(--ease);
+}
+.strength.is-pin .st-row.is-open .st-img img {
+  transform: scale(1);
+}
+/* 文章も少し遅れて下から現れる */
+.strength.is-pin .st-txt {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+}
+.strength.is-pin .st-row.is-open .st-txt {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.2s;
+}
+
+/* ===== スマホなど：縦に並べ、スクロールに合わせて写真が現れる（main.js が .is-flow を付ける） ===== */
+.strength.is-flow .st-name button {
+  pointer-events: none;
+}
+.strength.is-flow .st-img--0 {
+  clip-path: inset(calc((1 - var(--sp, 1)) * 100%) 0 0 0);
+}
+.strength.is-flow .st-img--1,
+.strength.is-flow .st-img--2 {
+  opacity: var(--sp2, 1);
+  transform: translateY(calc((1 - var(--sp2, 1)) * 48px));
+}
+.strength.is-flow .st-txt {
+  opacity: calc(0.25 + var(--sp, 1) * 0.75);
+  transform: translateY(calc((1 - var(--sp, 1)) * 24px));
+}
+
+@media (max-width: 900px) {
+  .st-pin {
+    padding: 70px 24px;
   }
-  .strength-list.anim-stagger.in > .stagger-item {
-    opacity: 1;
-    transform: none;
+  .st-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  .strength-list.anim-stagger .strength-card::before {
-    transform: scaleX(0);
-    transition: transform 0.9s var(--ease);
-    transition-delay: calc(var(--si) * 0.18s + 0.75s);
+  .st-big {
+    font-size: 16vw;
+    order: -1;
+    margin-bottom: 8px;
   }
-  .strength-list.anim-stagger.in .strength-card::before {
-    transform: scaleX(1);
+  .st-grid {
+    grid-template-columns: 48px minmax(0, 1fr);
   }
-  /* 出てくる瞬間、カード全体に溶接の光のようなきらめきが走る */
-  .strength-list.anim-stagger .strength-card {
-    background-image:
-      linear-gradient(105deg, transparent 35%, rgba(14, 205, 0, 0.18) 48%, rgba(255, 255, 255, 0.12) 50%, transparent 62%),
-      linear-gradient(160deg, rgba(36, 36, 36, 0.92), rgba(16, 16, 16, 0.96));
-    background-size: 250% 100%, 100% 100%;
-    background-position: 130% 0, 0 0;
-    background-repeat: no-repeat;
+  .st-no {
+    padding-top: 26px;
   }
-  .strength-list.anim-stagger.in .strength-card {
-    background-position: -60% 0, 0 0;
-    transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s, background-position 1.2s var(--ease) calc(var(--si) * 0.18s + 0.7s);
+  .st-name button {
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 0;
+    font-size: 22px;
   }
-  /* 背景の英字は、セクションに入ると右からすべり込む */
-  .strength-bg-text {
-    opacity: 0;
-    transition: opacity 1.2s var(--ease);
+  .st-panel {
+    grid-column: 1 / -1;
   }
-  .strength.is-near .strength-bg-text {
-    opacity: 1;
+  .st-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 36px;
+  }
+  .st-imgs {
+    order: -1;
   }
 }
 

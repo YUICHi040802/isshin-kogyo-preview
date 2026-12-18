@@ -114,7 +114,7 @@
     // 各セクションの見出し：スクロールで1文字ずつ現れる
     document.querySelectorAll(
       '.section-title, .contact-title, .message-heading, .service-detail-title,' +
-      '.feature-left-text h2, .strengths-left h2, .job-left h3, .strength-title'
+      '.feature-left-text h2, .strengths-left h2, .job-left h3'
     ).forEach(function (el) {
       splitChars(el);
       el.classList.add('anim-chars');
@@ -135,7 +135,7 @@
     // リスト・表・フォーム：上から順番に現れる
     document.querySelectorAll(
       '.service-list, .flow-steps, .info-table tbody, .history-list, .faq,' +
-      '.schedule-items, .strengths-tags, .contact-form, .news-items, .strength-list, .news-list'
+      '.schedule-items, .strengths-tags, .contact-form, .news-items, .news-list'
     ).forEach(function (el) {
       Array.from(el.children).forEach(function (child, i) {
         child.classList.add('stagger-item');
@@ -216,10 +216,6 @@
       ? Array.from(document.querySelectorAll('.service-detail-img img, .feature-left img'))
       : [];
     const pageHero = canAnimate ? document.querySelector('.page-hero') : null;
-    // 選ばれる理由：背景の英字とグランジ質感を、スクロールに合わせて違う速さで動かす（奥行き）
-    const strength = canAnimate ? document.querySelector('.strength') : null;
-    const strengthText = strength ? strength.querySelector('.strength-bg-text') : null;
-    const strengthGrid = strength ? strength.querySelector('.strength-grunge') : null;
 
     let lastY = window.scrollY;
     let ticking = false;
@@ -249,17 +245,6 @@
         img.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0) scale(1.15)';
       });
 
-      if (strength && strengthText) {
-        const r = strength.getBoundingClientRect();
-        if (r.top < vh * 1.1) strength.classList.add('is-near');
-        if (r.bottom > 0 && r.top < vh) {
-          // セクションが画面に入ってから出るまでの進み具合（0〜1）
-          const t = (vh - r.top) / (vh + r.height);
-          strengthText.style.setProperty('--bg-x', ((0.45 - t) * vh * 0.9).toFixed(1) + 'px');
-          if (strengthGrid) strengthGrid.style.setProperty('--grid-y', ((t - 0.5) * -80).toFixed(1) + 'px');
-        }
-      }
-
       if (pageHero && y < vh * 1.2) {
         pageHero.style.backgroundPositionY = 'calc(50% + ' + (y * 0.35).toFixed(1) + 'px)';
       }
@@ -277,23 +262,127 @@
     frame();
   })();
 
-  /* ===== 選ばれる理由のカード：マウスの位置に合わせて少し傾く =====
-     マウスで操作できる端末だけ。スマホ・動きを減らす設定では何もしない。 */
+  /* ===== 選ばれる理由（トップページ）：dono.co.jp のサービス欄を参考にした切り替え =====
+     - パソコン（横901px以上・縦620px以上・動きOK）：.is-pin
+       セクションを画面に固定し、スクロール量に合わせて1項目ずつ開く。
+     - それ以外（スマホ・低い画面・動きを減らす設定）：.is-flow
+       全項目を縦に並べ、各項目が画面に入るのに合わせて写真と文章が現れる。 */
   (function () {
-    if (!canAnimate || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    document.querySelectorAll('.strength-card').forEach(function (card) {
-      card.addEventListener('pointermove', function (e) {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', (y * -8).toFixed(2) + 'deg');
+    const sec = document.querySelector('[data-st-sec]');
+    if (!sec) return;
+    const list = sec.querySelector('[data-st]');
+    const rows = Array.from(sec.querySelectorAll('[data-st-row]'));
+    const grunge = sec.querySelector('.strength-grunge');
+    const n = rows.length;
+    if (!list || !n) return;
+    sec.style.setProperty('--st-n', n);
+
+    let mode = '';
+    let open = -1;
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+    // 開いている行に合わせて、各行の位置（--y）と開いた行の高さ（--st-open）を計算する
+    function layout() {
+      if (mode !== 'pin') return;
+      const c = window.innerHeight * 0.09; // CSS の --st-c（9vh）と同じ値
+      const openH = Math.max(c * 3, list.clientHeight - (n - 1) * c);
+      sec.style.setProperty('--st-open', openH.toFixed(1) + 'px');
+      rows.forEach(function (row, k) {
+        const y = k * c + (k > open ? openH - c : 0);
+        row.style.setProperty('--y', y.toFixed(1) + 'px');
       });
-      card.addEventListener('pointerleave', function () {
-        card.style.removeProperty('--ry');
-        card.style.removeProperty('--rx');
+    }
+
+    function setOpen(i) {
+      if (i === open) return;
+      open = i;
+      rows.forEach(function (row, k) {
+        const on = k === i;
+        row.classList.toggle('is-open', on);
+        row.querySelector('.st-name button').setAttribute('aria-expanded', on ? 'true' : 'false');
+        // 閉じている行の中身は、キーボード操作や読み上げでも飛ばす
+        const panel = row.querySelector('.st-panel');
+        if (on) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+        if (!on) row.style.setProperty('--sl', 0);
+      });
+      layout();
+    }
+
+    function update() {
+      const vh = window.innerHeight;
+      if (mode === 'pin') {
+        const r = sec.getBoundingClientRect();
+        if (r.top > vh || r.bottom < 0) return;
+        const p = clamp01(-r.top / Math.max(1, r.height - vh)) * n;
+        const i = Math.min(n - 1, Math.floor(p));
+        setOpen(i);
+        rows[i].style.setProperty('--sl', Math.min(1, p - i).toFixed(3));
+        // 背景の質感も少しだけ動かして奥行きを出す
+        if (grunge) grunge.style.setProperty('--grid-y', ((p / n - 0.5) * -60).toFixed(1) + 'px');
+        return;
+      }
+      let best = -1;
+      let bestD = Infinity;
+      rows.forEach(function (row, k) {
+        const b = row.getBoundingClientRect();
+        if (b.bottom < -vh * 0.2 || b.top > vh * 1.2) return;
+        if (canAnimate) {
+          row.style.setProperty('--sp', clamp01((vh * 0.92 - b.top) / (vh * 0.55)).toFixed(3));
+          row.style.setProperty('--sp2', clamp01((vh * 0.8 - b.top) / (vh * 0.55)).toFixed(3));
+          row.style.setProperty('--sl', clamp01((vh * 0.6 - b.top) / Math.max(1, b.height)).toFixed(3));
+        }
+        const d = Math.abs(b.top + Math.min(b.height, vh) / 2 - vh / 2);
+        if (b.top < vh * 0.75 && b.bottom > vh * 0.25 && d < bestD) { bestD = d; best = k; }
+      });
+      rows.forEach(function (row, k) { row.classList.toggle('is-on', k === best); });
+    }
+
+    function setMode() {
+      const pin = canAnimate && window.innerWidth >= 901 && window.innerHeight >= 620;
+      const next = pin ? 'pin' : 'flow';
+      if (next !== mode) {
+        mode = next;
+        sec.classList.toggle('is-pin', pin);
+        sec.classList.toggle('is-flow', !pin);
+        open = -1;
+        if (pin) {
+          rows.forEach(function (row) { row.classList.remove('is-on'); });
+          setOpen(0);
+        } else {
+          rows.forEach(function (row) {
+            row.classList.remove('is-open');
+            row.querySelector('.st-name button').setAttribute('aria-expanded', 'true');
+            row.querySelector('.st-panel').removeAttribute('inert');
+            row.style.removeProperty('--y');
+            const v = canAnimate ? 0 : 1;
+            row.style.setProperty('--sp', v);
+            row.style.setProperty('--sp2', v);
+            row.style.setProperty('--sl', v);
+          });
+        }
+      }
+      layout();
+      update();
+    }
+
+    // パソコンで項目名を押したら、その項目が開く位置までスクロールする
+    rows.forEach(function (row, k) {
+      row.querySelector('.st-name button').addEventListener('click', function () {
+        if (mode !== 'pin') return;
+        const top = sec.getBoundingClientRect().top + window.scrollY +
+          (k + 0.35) / n * (sec.offsetHeight - window.innerHeight);
+        window.scrollTo({ top: top, behavior: 'smooth' });
       });
     });
+
+    let ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', setMode);
+    setMode();
   })();
 
   /* ===== スマホ用メニュー（全ページ共通） ===== */

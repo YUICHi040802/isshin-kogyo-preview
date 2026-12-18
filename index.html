@@ -165,40 +165,85 @@
 <div class="weld-seam" aria-hidden="true"></div>
 
 <!-- ===== STRENGTH（選ばれる理由） =====
-     既存の文章で約束している内容だけを並べている。
-     数字（創業年数・施工件数など）がもらえたら、各項目に足すとさらに強くなる -->
-<section class="strength page-section" id="strength">
-  <!-- 奥行きを出す背景：ざらついたグランジ質感・緑の光・大きな英字（読み上げ対象外） -->
-  <div class="strength-bg" aria-hidden="true">
-    <div class="strength-grunge"></div>
-    <div class="strength-glow"></div>
-    <div class="strength-bg-text">STRENGTH</div>
-  </div>
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label">STRENGTH</div>
-      <h2 class="section-title">壱眞工業が選ばれる理由</h2>
+     参考：dono.co.jp のサービス欄。パソコンでは画面に固定したまま、スクロールで1項目ずつ開く。
+     スマホ・動きを減らす設定では、全項目を縦に並べて表示する（main.js が切り替える）。
+     仮：写真はサイト内の既存画像を仮置き。壱眞工業さんの実際の写真が届いたら差し替える -->
+<section class="strength" id="strength" aria-labelledby="strength-title" data-st-sec>
+  <div class="st-pin">
+    <!-- 背景：ざらついたグランジ質感と緑の光（読み上げ対象外） -->
+    <div class="strength-bg" aria-hidden="true">
+      <div class="strength-grunge"></div>
+      <div class="strength-glow"></div>
     </div>
-    <ol class="strength-list reveal">
-      <li class="strength-item">
-        <div class="strength-card">
-          <span class="strength-num">01</span>
-          <h3 class="strength-title">仕上げが美しい溶接</h3>
-          <p>「綺麗な溶接は、壊れない」。均一なビード（溶接の跡）は強さと長持ちの証です。サニタリー配管や化粧配管など、見た目と衛生が問われる現場にも対応します。</p>
+    <div class="st-head">
+      <div class="st-head-left reveal">
+        <div class="section-label">STRENGTH</div>
+        <h2 class="section-title" id="strength-title">壱眞工業が選ばれる理由</h2>
+      </div>
+      <p class="st-big reveal" aria-hidden="true">Strength</p>
+    </div>
+    <ol class="st-list" data-st>
+      <li class="st-row is-open" data-st-row>
+        <div class="st-grid">
+          <span class="st-no">01</span>
+          <h3 class="st-name"><button type="button" aria-expanded="true" aria-controls="st-panel-0"><span>仕上げが美しい溶接</span><small lang="en">Beautiful Welds</small></button></h3>
+          <div class="st-panel" id="st-panel-0">
+            <div class="st-body">
+              <div class="st-txt">
+                <p class="st-b">「綺麗な溶接は、壊れない」。均一なビード（溶接の跡）は強さと長持ちの証です。サニタリー配管や化粧配管など、見た目と衛生が問われる現場にも対応します。</p>
+                <p class="st-en" lang="en">A clean weld is a strong weld. Even, consistent beads mean strength and a long service life — even for sanitary and decorative piping, where appearance and hygiene matter.</p>
+                <ul class="st-tags"><li>サニタリー配管</li><li>化粧配管</li><li>均一なビード</li></ul>
+                <a class="st-more" href="service.html#yousetsu">溶接工事を見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+              </div>
+              <div class="st-imgs" aria-hidden="true">
+                <figure class="st-img st-img--0"><img src="img/jarmoluk-welding-2819146_1920.webp" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="st-img st-img--1"><img src="img/溶接された鋼管の接合部.webp" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="st-img st-img--2"><img src="img/hero-bg.webp" alt="" loading="lazy" decoding="async"></figure>
+              </div>
+            </div>
+          </div>
         </div>
       </li>
-      <li class="strength-item">
-        <div class="strength-card">
-          <span class="strength-num">02</span>
-          <h3 class="strength-title">図面から据付まで一貫対応</h3>
-          <p>図面製作・工場加工・現場据付まで自社で担当。工事ごとに業者を分ける必要がないので、打ち合わせから完了まで話が早く進みます。</p>
+      <li class="st-row" data-st-row>
+        <div class="st-grid">
+          <span class="st-no">02</span>
+          <h3 class="st-name"><button type="button" aria-expanded="false" aria-controls="st-panel-1"><span>図面から据付まで一貫対応</span><small lang="en">One-Stop Service</small></button></h3>
+          <div class="st-panel" id="st-panel-1">
+            <div class="st-body">
+              <div class="st-txt">
+                <p class="st-b">図面製作・工場加工・現場据付まで自社で担当。工事ごとに業者を分ける必要がないので、打ち合わせから完了まで話が早く進みます。</p>
+                <p class="st-en" lang="en">Drawings, shop fabrication and on-site installation, all in-house. One team from the first meeting to completion, so things move quickly.</p>
+                <ul class="st-tags"><li>図面製作</li><li>工場加工</li><li>現場据付</li></ul>
+                <a class="st-more" href="service.html">事業内容を見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+              </div>
+              <div class="st-imgs" aria-hidden="true">
+                <figure class="st-img st-img--0"><img src="img/about-haikan-right-img.webp" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="st-img st-img--1"><img src="img/coach-img.webp" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="st-img st-img--2"><img src="img/about-haikan.webp" alt="" loading="lazy" decoding="async"></figure>
+              </div>
+            </div>
+          </div>
         </div>
       </li>
-      <li class="strength-item">
-        <div class="strength-card">
-          <span class="strength-num">03</span>
-          <h3 class="strength-title">「今すぐ」に応える対応力</h3>
-          <p>図面通りにいかない現場こそ、私たちの出番です。現場での切断・補修溶接など、急ぎのご相談もまずはお電話ください。</p>
+      <li class="st-row" data-st-row>
+        <div class="st-grid">
+          <span class="st-no">03</span>
+          <h3 class="st-name"><button type="button" aria-expanded="false" aria-controls="st-panel-2"><span>「今すぐ」に応える対応力</span><small lang="en">Quick Response</small></button></h3>
+          <div class="st-panel" id="st-panel-2">
+            <div class="st-body">
+              <div class="st-txt">
+                <p class="st-b">図面通りにいかない現場こそ、私たちの出番です。現場での切断・補修溶接など、急ぎのご相談もまずはお電話ください。</p>
+                <p class="st-en" lang="en">When the site doesn't match the drawings, that's when we step in. For urgent cutting or repair welding, give us a call first.</p>
+                <ul class="st-tags"><li>現場での切断</li><li>補修溶接</li><li>急ぎのご相談</li></ul>
+                <a class="st-more" href="contact.html">相談する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+              </div>
+              <div class="st-imgs" aria-hidden="true">
+                <figure class="st-img st-img--0"><img src="img/tame-hero.webp" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="st-img st-img--1"><img src="img/team-img.webp" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="st-img st-img--2"><img src="img/human-img.webp" alt="" loading="lazy" decoding="async"></figure>
+              </div>
+            </div>
+          </div>
         </div>
       </li>
     </ol>
