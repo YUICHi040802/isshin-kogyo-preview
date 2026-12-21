@@ -2703,6 +2703,7 @@ html.skip-opening .opening {
   grid-column: 1;
   grid-row: 1;
   padding-top: 34px;
+  padding-left: 10px;
   font-family: "Noto Serif JP", serif;
   font-size: 13px;
   font-weight: 700;
