@@ -2590,7 +2590,7 @@ html.skip-opening .opening {
   --st-c: 9vh;            /* 閉じた行の高さ */
   --st-head: 64px;        /* 固定ヘッダーの高さ */
   position: relative;
-  background: radial-gradient(ellipse at 50% 35%, #0c0c0c, #000 75%);
+  background: radial-gradient(ellipse at 50% 35%, #070707, #000 70%);
   overflow-x: clip;       /* hidden だと画面固定（sticky）が効かなくなるため clip を使う */
 }
 .st-pin {
@@ -2622,7 +2622,7 @@ html.skip-opening .opening {
   background-size: cover, cover, cover, 220px 220px;
   background-position: center;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-  opacity: 0.22; /* 質感の濃さ。上げるほど白っぽく荒くなる */
+  opacity: 0.07; /* 質感の濃さ。上げるほど白っぽく荒くなる（ほぼ消している） */
   transform: translate3d(0, var(--grid-y, 0px), 0);
 }
 /* くしゃっと丸めた紙や鉄板のような凹凸。光と影だけを下の色に重ねる */
@@ -2634,7 +2634,7 @@ html.skip-opening .opening {
   background-size: cover;
   background-position: center;
   mix-blend-mode: overlay;
-  opacity: 0.3;
+  opacity: 0.12;
 }
 /* 四隅を暗く落として、中央に目を集める */
 .strength-bg::after {
@@ -2651,7 +2651,7 @@ html.skip-opening .opening {
   width: min(1100px, 120vw);
   height: 520px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at center, rgba(14, 205, 0, 0.07), rgba(14, 205, 0, 0.02) 45%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(14, 205, 0, 0.035), rgba(14, 205, 0, 0.01) 45%, transparent 70%);
   filter: blur(20px);
 }
 
