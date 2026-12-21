@@ -2739,25 +2739,10 @@ html.skip-opening .opening {
   cursor: pointer;
   transition: color 0.5s;
 }
-.st-name small {
-  font-family: "Noto Sans JP", sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity 0.5s, transform 0.6s var(--ease);
-}
 .st-row.is-open .st-name button,
 .st-row.is-on .st-name button,
 .st-name button:hover {
   color: #fff;
-}
-.st-row.is-open .st-name small,
-.st-row.is-on .st-name small,
-.st-name button:hover small {
-  opacity: 0.6;
-  transform: none;
 }
 .st-name button:focus-visible {
   outline: 2px solid #0ECD00;
