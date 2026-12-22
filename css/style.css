@@ -3230,7 +3230,6 @@ html.skip-opening .opening {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 10px;
 }
 .st-b {
   max-width: 27em;
@@ -3449,6 +3448,9 @@ html.skip-opening .opening {
   }
   .st-imgs {
     order: -1;
+  }
+  .st-txt {
+    padding: 10px;
   }
 }
 
