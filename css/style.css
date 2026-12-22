@@ -1506,6 +1506,7 @@ footer {
   text-align: center; /* 三角形の先端（中央）に向かって目線が下りるよう、中央そろえ */
   position: relative;
   z-index: 1; /* 先端の光が下のセクションに少しはみ出しても隠れないように */
+  overflow-x: clip; /* スマホで三角形を横に広げた分は切る（縦方向ははみ出してよい） */
 }
 .strengths > * {
   position: relative;
@@ -1616,27 +1617,11 @@ html.js-reveal .strengths:not(.in) .strengths-tri-edge {
    - 項目が画面に入ると、写真は外側から、文章は反対側からすべり込み、文章は1文ずつ現れる（.is-in）
    - 動きの準備ができたときだけ main.js が .is-anim を付ける。付かなければ全部そのまま表示 */
 .job-section {
+  --job-pt: 120px; /* 上の余白。縦線はこの分だけ上へ伸ばして、セクションの上端から始める */
   background: #111;
-  padding: 120px 80px 140px;
+  padding: var(--job-pt) 80px 140px;
   position: relative;
   overflow: hidden;
-}
-.job-head {
-  position: relative;
-  margin-bottom: 72px;
-}
-/* 上の「強い！」の三角形の先端から、真ん中の縦線の始まりまでをつなぐ線（PCのみ）
-   先端の緑から、縦線と同じうすい色へと移り変わる */
-.job-head::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -120px;   /* セクション上の余白ぶん上へ */
-  bottom: -72px; /* 下の余白ぶん下へ */
-  width: 2px;
-  margin-left: -1px;
-  background: linear-gradient(to bottom, #0ECD00, rgba(255, 255, 255, 0.1) 70%);
-  pointer-events: none;
 }
 .slabel {
   display: flex;
@@ -1660,10 +1645,11 @@ html.js-reveal .strengths:not(.in) .strengths-tri-edge {
   gap: 140px;
 }
 
-/* --- 真ん中の縦線 --- */
+/* --- 真ん中の縦線 ---
+   セクションの上端（＝上の「強い！」の三角形の先端）から始まるよう、上の余白ぶん上へ伸ばす */
 .job-line {
   position: absolute;
-  top: 0;
+  top: calc(var(--job-pt) * -1);
   bottom: 0;
   left: 50%;
   width: 2px;
@@ -1673,7 +1659,8 @@ html.js-reveal .strengths:not(.in) .strengths-tri-edge {
 .job-line-fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, #087a00, #0ECD00);
+  /* 始まりは三角形のふちと同じ明るい緑にして、つなぎ目を目立たせない */
+  background: linear-gradient(to bottom, #0ECD00, #0a9e00 45%, #0ECD00);
   box-shadow: 0 0 12px rgba(14, 205, 0, 0.7);
   transform-origin: top;
   transform: scaleY(var(--fill, 1));
@@ -1852,14 +1839,8 @@ html.js-reveal .strengths:not(.in) .strengths-tri-edge {
 /* ===== スマホ：1列にして、線は左端に引く ===== */
 @media (max-width: 900px) {
   .job-section {
-    padding: 70px 24px 90px;
-  }
-  .job-head {
-    margin-bottom: 40px;
-  }
-  /* スマホは縦線が左端にあるので、真ん中のつなぎ線は出さない */
-  .job-head::after {
-    display: none;
+    --job-pt: 70px;
+    padding: var(--job-pt) 24px 90px;
   }
   .job-items {
     gap: 72px;
@@ -3561,6 +3542,14 @@ html.skip-opening .opening {
   .strengths {
     padding: 70px 24px 150px;
     gap: 40px;
+  }
+  /* スマホ：下の「仕事の特徴」の縦線は左端（画面の左から32px）にあるので、
+     三角形の先端もそこに合わせる。三角形を横に広げて左へずらし、先端が32pxの位置に来るようにする
+     （幅 = 画面幅×2 − 64px、左端 = 64px − 画面幅 → 先端 = 左端 + 幅÷2 = 32px） */
+  .strengths > .strengths-tri {
+    left: calc(64px - 100%);
+    right: auto;
+    width: calc(200% - 64px);
   }
   /* ファーストビュー：左右の余白を24pxに（PCの左80px・右60pxのままだと文字が窮屈だった） */
   .hero-copy {
