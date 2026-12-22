@@ -3283,3 +3283,13 @@ html.skip-opening .opening {
 .works-filter .works-filter-btn {
   font-feature-settings: "palt";
 }
+
+/* ===== 採用ページ：h2見出しの文字サイズをすべてそろえる =====
+   画面幅1512px以上で最大40px、それより狭い画面では幅に合わせて小さくなる（最小26px）。
+   見出しの中の文字（1文字ずつ動かすための区切りなど）も同じ大きさにする。 */
+body.tame-page h2 {
+  font-size: clamp(26px, calc(100vw * 40 / 1512), 40px);
+}
+body.tame-page h2 * {
+  font-size: inherit;
+}
