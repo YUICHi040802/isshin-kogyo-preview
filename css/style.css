@@ -1502,6 +1502,10 @@ footer {
   font-size: 18px;
   padding: 8px 20px;
 }
+/* 緑ボタンは全体で上に72pxの余白を持つが、ここではタグの下の余白（44px）だけで十分なので消す */
+.strengths .btn-green {
+  margin-top: 0;
+}
 .strengths-right img {
   width: 80%;
   /* height: 420px; */
