@@ -1555,18 +1555,19 @@ footer {
      object-position: top center;
 }
 
-/* job types */
+/* job types（仕事の特徴）
+   - 真ん中の縦線：スクロールに合わせて上から緑の線が「溶接するように」伸びる（main.js が --fill を更新）
+   - 線が項目のつなぎ目に届くと、火花が散って番号が光り、写真が白黒からカラーになる（.is-lit）
+   - 項目が画面に入ると、写真は外側から、文章は反対側からすべり込み、文章は1文ずつ現れる（.is-in）
+   - 動きの準備ができたときだけ main.js が .is-anim を付ける。付かなければ全部そのまま表示 */
 .job-section {
   background: #111;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 420px;
+  padding: 120px 80px 140px;
+  position: relative;
+  overflow: hidden;
 }
-.job-left {
-  padding: 80px 60px 200px 80px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.job-head {
+  margin-bottom: 72px;
 }
 .slabel {
   display: flex;
@@ -1583,29 +1584,240 @@ footer {
   width: 30px; height: 1px;
   background: #0ECD00;
 }
-.job-left h3 {
+.job-items {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 140px;
+}
+
+/* --- 真ん中の縦線 --- */
+.job-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.job-line-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #087a00, #0ECD00);
+  box-shadow: 0 0 12px rgba(14, 205, 0, 0.7);
+  transform-origin: top;
+  transform: scaleY(var(--fill, 1));
+}
+/* 線の先端：溶接の光のように白く瞬く */
+.job-line-tip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 3px rgba(255, 255, 255, 0.9), 0 0 24px 10px rgba(14, 205, 0, 0.75);
+  transform: translateY(var(--fill-px, 0px));
+  opacity: var(--tip, 0);
+  transition: opacity 0.3s;
+}
+
+/* --- 項目：左右を入れ替えて並べる --- */
+.job-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 140px;
+  align-items: center;
+}
+.job-item--rev .job-text { order: 2; }
+.job-item--rev .job-photo { order: 1; }
+
+/* 線と項目のつなぎ目 */
+.job-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #111;
+  border: 2px solid #444;
+  z-index: 2;
+  transition: border-color 0.4s, background 0.4s, box-shadow 0.4s;
+}
+.job-item.is-lit .job-node {
+  border-color: #0ECD00;
+  background: #0ECD00;
+  box-shadow: 0 0 0 6px rgba(14, 205, 0, 0.15), 0 0 22px rgba(14, 205, 0, 0.85);
+}
+/* 火花（main.js が8本ずつ入れる） */
+.job-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: linear-gradient(to top, #fff, #ffcf6b);
+  box-shadow: 0 0 6px #ffb84d;
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+.job-item.is-lit .job-spark {
+  animation: jobSpark 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  animation-delay: calc(var(--k) * 0.02s);
+}
+@keyframes jobSpark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(4px) scaleY(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(var(--d, 46px)) scaleY(0.3); }
+}
+
+/* --- 文章 --- */
+.job-text {
+  position: relative;
+  padding-top: clamp(64px, 6.6vw, 106px); /* 大きな番号の下側に見出しが少しだけ重なる位置 */
+}
+.job-text > :not(.job-num) {
+  position: relative;
+  z-index: 1;
+}
+/* 大きな番号：縁取りだけ。線が届くと緑に光る */
+.job-num {
+  position: absolute;
+  top: -0.12em;
+  left: -0.06em;
   font-family: 'Noto Serif JP', serif;
-  font-size: 26px;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(96px, 10vw, 160px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  transition: color 0.8s, -webkit-text-stroke-color 0.8s, text-shadow 0.8s;
+}
+.job-item.is-lit .job-num {
+  color: rgba(14, 205, 0, 0.07);
+  -webkit-text-stroke-color: rgba(14, 205, 0, 0.75);
+  text-shadow: 0 0 30px rgba(14, 205, 0, 0.25);
+}
+.job-text h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(24px, 2.1vw, 32px);
   font-weight: 900;
   color: #fff;
   margin-bottom: 24px;
 }
-.job-left p {
+.job-text p {
   font-size: 16px;
-  color: #999;
-  line-height: 2.2;
+  color: #aaa;
+  line-height: 2.1;
 }
-.job-right {
+.job-ln {
+  display: block;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
-.job-right img {
-  width: clamp(200px, calc(50% + 40px), 420px);
-  height: auto;
-  -o-object-fit: cover;
-     object-fit: cover;
+.job-ln > span {
+  display: block;
+}
+
+/* --- 写真 --- */
+.job-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #0a0a0a;
+}
+.job-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== 動き（main.js が .is-anim を付けたときだけ） ===== */
+.job-section.is-anim .job-photo img {
+  /* スクロールに合わせてゆっくり寄っていく（--zoom は main.js が更新） */
+  transform: scale(var(--zoom, 1.12));
+  filter: grayscale(1) brightness(0.55);
+  transition: filter 1.4s var(--ease);
+}
+.job-section.is-anim .job-item.is-lit .job-photo img {
+  filter: none;
+}
+.job-section.is-anim .job-photo {
+  opacity: 0;
+  transform: translateX(var(--from, 90px));
+  transition: opacity 0.9s var(--ease), transform 1.3s var(--ease);
+}
+.job-section.is-anim .job-item--rev .job-photo { --from: -90px; }
+.job-section.is-anim .job-text {
+  opacity: 0;
+  transform: translateX(var(--tfrom, -60px));
+  transition: opacity 0.9s var(--ease) 0.1s, transform 1.3s var(--ease) 0.1s;
+}
+.job-section.is-anim .job-item--rev .job-text { --tfrom: 60px; }
+.job-section.is-anim .job-item.is-in .job-photo,
+.job-section.is-anim .job-item.is-in .job-text {
+  opacity: 1;
+  transform: none;
+}
+/* 文章は1文ずつ、下からせり上がる */
+.job-section.is-anim .job-ln > span {
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 0.9s var(--ease), opacity 0.9s var(--ease);
+  transition-delay: calc(var(--li) * 0.12s + 0.45s);
+}
+.job-section.is-anim .job-item.is-in .job-ln > span {
+  transform: none;
+  opacity: 1;
+}
+
+/* ===== スマホ：1列にして、線は左端に引く ===== */
+@media (max-width: 900px) {
+  .job-section {
+    padding: 70px 24px 90px;
+  }
+  .job-head {
+    margin-bottom: 40px;
+  }
+  .job-items {
+    gap: 72px;
+  }
+  .job-line {
+    left: 8px;
+  }
+  .job-item {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    padding-left: 36px;
+  }
+  .job-item .job-photo,
+  .job-item--rev .job-photo { order: 1; }
+  .job-item .job-text,
+  .job-item--rev .job-text { order: 2; }
+  .job-node {
+    left: 8px;
+    top: 0;
+    margin-top: 0;
+  }
+  .job-text {
+    padding-top: 52px;
+  }
+  .job-num {
+    font-size: 80px;
+  }
+  .job-section.is-anim .job-photo,
+  .job-section.is-anim .job-item--rev .job-photo { --from: 40px; }
+  .job-section.is-anim .job-text,
+  .job-section.is-anim .job-item--rev .job-text { --tfrom: 30px; }
 }
 
 /* recruit banner */
@@ -3100,7 +3312,6 @@ html.skip-opening .opening {
 @media (max-width: 900px) {
   .feature,
   .strengths,
-  .job-section,
   .schedule {
     grid-template-columns: 1fr;
   }
@@ -3122,12 +3333,6 @@ html.skip-opening .opening {
   .strengths {
     padding: 70px 24px;
     gap: 40px;
-  }
-  .job-section {
-    min-height: 0;
-  }
-  .job-left {
-    padding: 56px 24px 32px;
   }
   .message {
     padding: 80px 24px 90px;

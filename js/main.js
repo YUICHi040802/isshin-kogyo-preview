@@ -114,7 +114,7 @@
     // 各セクションの見出し：スクロールで1文字ずつ現れる
     document.querySelectorAll(
       '.section-title, .contact-title, .message-heading, .service-detail-title,' +
-      '.feature-left-text h2, .strengths-left h2, .job-left h3'
+      '.feature-left-text h2, .strengths-left h2, .job-text h3'
     ).forEach(function (el) {
       splitChars(el);
       el.classList.add('anim-chars');
@@ -122,7 +122,7 @@
 
     // 写真：緑のバーが横切って現れる
     document.querySelectorAll(
-      '.work-card, .service-detail-img, .feature-left, .job-right,' +
+      '.work-card, .service-detail-img, .feature-left,' +
       '.team-img-placeholder, .strengths-right, .map-placeholder'
     ).forEach(function (el) {
       var bar = document.createElement('span');
@@ -383,6 +383,92 @@
     }, { passive: true });
     window.addEventListener('resize', setMode);
     setMode();
+  })();
+
+  /* ===== 採用ページ「仕事の特徴」：溶接の線がつなぐ演出 =====
+     - 縦線：画面の6割の高さを基準に、読み進めた分だけ緑の線が伸びる（--fill）
+     - 線がつなぎ目に届いた項目：.is-lit（火花・番号が光る・写真がカラーに）
+     - 画面に入った項目：.is-in（写真と文章がすべり込み、文章が1文ずつ現れる）
+     - 写真：スクロールに合わせてゆっくり寄る（--zoom）
+     動きを減らす設定では何もしない（CSSの初期状態のまま、全部表示される）。 */
+  (function () {
+    const sec = document.querySelector('[data-job]');
+    if (!sec || !canAnimate) return;
+    const wrap = sec.querySelector('.job-items');
+    const line = sec.querySelector('.job-line');
+    const items = Array.from(sec.querySelectorAll('.job-item'));
+    if (!wrap || !line || !items.length) return;
+
+    // 文章を1文ずつに分ける（改行<br>と「。」の位置で区切る）
+    sec.querySelectorAll('.job-text p').forEach(function (p) {
+      const parts = [];
+      p.innerHTML.split(/<br\s*\/?>/i).forEach(function (seg) {
+        seg.replace(/。/g, '。\u0000').split('\u0000').forEach(function (x) {
+          if (x.trim()) parts.push(x.trim());
+        });
+      });
+      p.innerHTML = parts.map(function (x, i) {
+        return '<span class="job-ln" style="--li:' + i + '"><span>' + x + '</span></span>';
+      }).join('');
+    });
+
+    // つなぎ目に火花を8本ずつ入れる
+    items.forEach(function (item) {
+      const node = item.querySelector('.job-node');
+      if (!node) return;
+      for (let k = 0; k < 8; k++) {
+        const sp = document.createElement('span');
+        sp.className = 'job-spark';
+        sp.style.setProperty('--a', (k * 45 + (k % 2 ? 12 : -8)) + 'deg');
+        sp.style.setProperty('--d', (34 + (k % 3) * 10) + 'px');
+        sp.style.setProperty('--k', k);
+        node.appendChild(sp);
+      }
+    });
+
+    sec.classList.add('is-anim');
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+    function update() {
+      const vh = window.innerHeight;
+      const wr = wrap.getBoundingClientRect();
+      if (wr.bottom < -vh || wr.top > vh * 2) return;
+      const lr = line.getBoundingClientRect();
+      const fillPx = Math.max(0, Math.min(lr.height, vh * 0.6 - lr.top));
+      line.style.setProperty('--fill', (fillPx / Math.max(1, lr.height)).toFixed(4));
+      line.style.setProperty('--fill-px', fillPx.toFixed(1) + 'px');
+      // 先端の光は、線が伸びている途中だけ見せる
+      line.style.setProperty('--tip', fillPx > 0 && fillPx < lr.height ? 1 : 0);
+
+      items.forEach(function (item) {
+        const r = item.getBoundingClientRect();
+        if (r.top < vh * 0.82) item.classList.add('is-in');
+        const node = item.querySelector('.job-node');
+        const nr = node.getBoundingClientRect();
+        const nodeY = nr.top + nr.height / 2 - lr.top;
+        if (fillPx >= nodeY - 2) item.classList.add('is-lit');
+        const img = item.querySelector('.job-photo img');
+        if (img && r.bottom > 0 && r.top < vh) {
+          const q = clamp01((vh - r.top) / (vh + r.height));
+          img.style.setProperty('--zoom', (1.16 - 0.16 * q).toFixed(4));
+        }
+      });
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    // 画像の読み込みなどで位置がずれても追いつけるように、ゆっくり見直す
+    const safety = setInterval(function () {
+      update();
+      if (items.every(function (it) { return it.classList.contains('is-lit'); })) clearInterval(safety);
+    }, 1000);
   })();
 
   /* ===== スマホ用メニュー（全ページ共通） ===== */
