@@ -1506,7 +1506,6 @@ footer {
   text-align: center; /* 三角形の先端（中央）に向かって目線が下りるよう、中央そろえ */
   position: relative;
   z-index: 1; /* 先端の光が下のセクションに少しはみ出しても隠れないように */
-  overflow-x: clip; /* スマホで三角形を横に広げた分は切る（縦方向ははみ出してよい） */
 }
 .strengths > * {
   position: relative;
@@ -1845,8 +1844,11 @@ html.js-reveal .strengths:not(.in) .strengths-tri-edge {
   .job-items {
     gap: 72px;
   }
+  /* スマホは三角形の先端（中央）と縦線（左端）の位置がちがうので、
+     縦線は上へ伸ばさず、最初の項目から始める */
   .job-line {
     left: 8px;
+    top: 0;
   }
   .job-item {
     grid-template-columns: 1fr;
@@ -3542,14 +3544,6 @@ html.skip-opening .opening {
   .strengths {
     padding: 70px 24px 150px;
     gap: 40px;
-  }
-  /* スマホ：下の「仕事の特徴」の縦線は左端（画面の左から32px）にあるので、
-     三角形の先端もそこに合わせる。三角形を横に広げて左へずらし、先端が32pxの位置に来るようにする
-     （幅 = 画面幅×2 − 64px、左端 = 64px − 画面幅 → 先端 = 左端 + 幅÷2 = 32px） */
-  .strengths > .strengths-tri {
-    left: calc(64px - 100%);
-    right: auto;
-    width: calc(200% - 64px);
   }
   /* ファーストビュー：左右の余白を24pxに（PCの左80px・右60pxのままだと文字が窮屈だった） */
   .hero-copy {
