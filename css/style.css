@@ -2002,6 +2002,38 @@ header nav a[aria-current="page"] {
     text-align: center;
     font-weight: 700;
   }
+
+  /* メニューを開いたときの動き：
+     黒い面が上から下へ広がり、続いてメニューの項目が上から1つずつ現れる
+     （開くたびに最初から再生される。動きを減らす設定では一瞬で表示） */
+  .site-header.is-open nav {
+    animation: menuPanelIn 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .site-header.is-open nav a {
+    animation: menuItemIn 0.55s var(--ease) both;
+    animation-delay: calc(0.15s + var(--mi, 0) * 0.07s);
+  }
+  .site-header.is-open nav a:nth-child(1) { --mi: 0; }
+  .site-header.is-open nav a:nth-child(2) { --mi: 1; }
+  .site-header.is-open nav a:nth-child(3) { --mi: 2; }
+  .site-header.is-open nav a:nth-child(4) { --mi: 3; }
+  .site-header.is-open nav a:nth-child(5) { --mi: 4; }
+  .site-header.is-open nav a:nth-child(6) { --mi: 5; }
+  .site-header.is-open nav a:nth-child(7) { --mi: 6; }
+}
+@keyframes menuPanelIn {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes menuItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @media (max-width: 480px) {
   .site-header .header-contact {
