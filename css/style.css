@@ -885,6 +885,8 @@ header nav a:hover {
 @media (max-width: 900px) {
   .team-img-placeholder {
     min-height: 280px;
+    /* スマホは画像が文章の下に来るので、左の区切り線はいらない */
+    border-left: none;
   }
 }
 
