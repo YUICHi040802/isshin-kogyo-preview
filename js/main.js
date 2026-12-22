@@ -530,23 +530,42 @@
     const toggle = document.querySelector('.menu-toggle');
     if (!header || !toggle) return;
     const label = toggle.querySelector('.menu-toggle-label');
+    // 閉じるときの動き（項目が下から順に消え、面が上へ縮む）にかかる時間。CSSの menuItemOut / menuPanelOut と合わせる
+    const CLOSE_MS = 650;
+    let closeTimer = null;
 
     function setOpen(open) {
-      header.classList.toggle('is-open', open);
+      clearTimeout(closeTimer);
+      if (open) {
+        header.classList.remove('is-closing');
+        header.classList.add('is-open');
+      } else if (header.classList.contains('is-open')) {
+        if (canAnimate && window.matchMedia('(max-width: 900px)').matches) {
+          // 動きが終わるまでメニューを出したままにして、終わったら閉じる
+          header.classList.add('is-closing');
+          closeTimer = setTimeout(function () {
+            header.classList.remove('is-open', 'is-closing');
+          }, CLOSE_MS);
+        } else {
+          header.classList.remove('is-open', 'is-closing');
+        }
+      }
       document.body.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (label) label.textContent = open ? '閉じる' : 'メニュー';
     }
 
     toggle.addEventListener('click', function () {
-      setOpen(!header.classList.contains('is-open'));
+      // 閉じる動きの途中で押されたら、もう一度開く
+      const isOpen = header.classList.contains('is-open') && !header.classList.contains('is-closing');
+      setOpen(!isOpen);
     });
     // メニュー内のリンクを押したら閉じる（同じページ内の移動でも閉じるように）
     header.querySelectorAll('.global-nav a').forEach(function (a) {
       a.addEventListener('click', function () { setOpen(false); });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && header.classList.contains('is-open')) {
+      if (e.key === 'Escape' && header.classList.contains('is-open') && !header.classList.contains('is-closing')) {
         setOpen(false);
         toggle.focus();
       }

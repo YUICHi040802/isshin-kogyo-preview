@@ -1969,8 +1969,9 @@ header nav a[aria-current="page"] {
     letter-spacing: 0.1em;
     line-height: 1;
   }
-  .site-header.is-open .menu-toggle-bar:nth-child(1) { transform: translateY(3.5px) rotate(20deg); }
-  .site-header.is-open .menu-toggle-bar:nth-child(2) { transform: translateY(-3.5px) rotate(-20deg); }
+  /* 閉じる動きの途中（.is-closing）は、ボタンの×だけ先に元の形へ戻す */
+  .site-header.is-open:not(.is-closing) .menu-toggle-bar:nth-child(1) { transform: translateY(3.5px) rotate(20deg); }
+  .site-header.is-open:not(.is-closing) .menu-toggle-bar:nth-child(2) { transform: translateY(-3.5px) rotate(-20deg); }
 
   .site-header .header-contact {
     margin-left: auto;
@@ -2020,6 +2021,29 @@ header nav a[aria-current="page"] {
   .site-header.is-open nav a:nth-child(5) { --mi: 4; }
   .site-header.is-open nav a:nth-child(6) { --mi: 5; }
   .site-header.is-open nav a:nth-child(7) { --mi: 6; }
+
+  /* 閉じるときは開くときの逆：項目が下から順に消え、最後に面が上へ縮む（main.js が .is-closing を付ける） */
+  .site-header.is-closing nav {
+    animation: menuPanelOut 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.22s both;
+  }
+  .site-header.is-closing nav a {
+    animation: menuItemOut 0.3s var(--ease) both;
+    animation-delay: calc((5 - var(--mi, 0)) * 0.04s);
+  }
+}
+@keyframes menuPanelOut {
+  from { clip-path: inset(0 0 0 0); }
+  to   { clip-path: inset(0 0 100% 0); }
+}
+@keyframes menuItemOut {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
 }
 @keyframes menuPanelIn {
   from { clip-path: inset(0 0 100% 0); }
