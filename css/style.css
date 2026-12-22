@@ -2121,7 +2121,11 @@ body.menu-open {
 }
 .page-hero--service { background-image: url("../img/about-yousetsu.webp"); }
 .page-hero--works   { background-image: url("../img/jarmoluk-welding-2819146_1920.webp"); }
-.page-hero--company { background-image: url("../img/hero-bg.webp"); }
+.page-hero--company {
+  background-image: url("../img/company-hero.webp");
+  /* 狭い画面で左右が切れるとき、ヘルメットの「壱眞工業」の文字が切れないよう右寄りに合わせる（PCには影響なし） */
+  background-position: 85% center;
+}
 .page-hero--contact { background-image: url("../img/contact-hero.webp"); }
 .page-hero--news    { background-image: url("../img/team-img.webp"); }
 @media (max-width: 900px) {
