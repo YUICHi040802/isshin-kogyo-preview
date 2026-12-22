@@ -1925,6 +1925,26 @@ html.js-reveal .strengths:not(.in) .strengths-tri-edge {
 .recruit-banner .btn-green {
   margin-top: 220px;
 }
+/* スマホ・タブレット：画像（1920×841）の縦横比のまま、画面幅に合わせて伸び縮みさせる。
+   高さ固定のままだと画像が拡大されて、画像の中の「仲間を募集してます！！」の左右が切れていた
+   （画面幅1030pxくらいから切れ始めるので、1100px以下で切り替える） */
+@media (max-width: 1100px) {
+  .recruit-banner {
+    aspect-ratio: 1920 / 841;
+    padding: 0 24px 7%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+  .recruit-banner .btn-green {
+    position: relative;
+    margin-top: 0;
+  }
+}
 /* ==========================================================
    ===== 全ページ共通：ヘッダーのメニュー（スマホ対応） =====
    ========================================================== */
