@@ -2110,6 +2110,9 @@ body.menu-open {
   background-color: #0a0a0a;
   background-size: cover;
   background-position: center;
+  /* 縦の位置はページごとに --hero-y で決める。
+     スクロールで画像がゆっくり動く分（main.js が --hero-shift に入れる）を、その位置に足す */
+  background-position-y: calc(var(--hero-y, 50%) + var(--hero-shift, 0px));
   border-bottom: 1px solid #222;
   overflow: hidden;
 }
@@ -2120,17 +2123,21 @@ body.menu-open {
   background: linear-gradient(90deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.75) 55%, rgba(10, 10, 10, 0.45) 100%);
 }
 .page-hero--service { background-image: url("../img/about-yousetsu.webp"); }
-.page-hero--works   { background-image: url("../img/jarmoluk-welding-2819146_1920.webp"); }
+.page-hero--works {
+  background-image: url("../img/jarmoluk-welding-2819146_1920.webp");
+  /* 画像を上へずらし、下のほうにある溶接トーチと溶接の光が見えるようにする */
+  --hero-y: 85%;
+}
 .page-hero--company {
   background-image: url("../img/company-hero.webp");
   /* 狭い画面で左右が切れるとき、ヘルメットの「壱眞工業」の文字が切れないよう右寄りに合わせる（PCには影響なし） */
-  background-position: 85% center;
+  background-position-x: 85%;
 }
 .page-hero--contact { background-image: url("../img/contact-hero.webp"); }
 .page-hero--news {
   background-image: url("../img/news-hero.webp");
   /* メガホンが画像の右側にあるので、狭い画面では右寄りに合わせる（PCには影響なし） */
-  background-position: 80% center;
+  background-position-x: 80%;
 }
 @media (max-width: 900px) {
   .page-hero {

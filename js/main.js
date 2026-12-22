@@ -249,7 +249,8 @@
       });
 
       if (pageHero && y < vh * 1.2) {
-        pageHero.style.backgroundPositionY = 'calc(50% + ' + (y * 0.35).toFixed(1) + 'px)';
+        // 画像の縦位置（CSSの --hero-y）は残したまま、スクロール分だけ足す
+        pageHero.style.setProperty('--hero-shift', (y * 0.35).toFixed(1) + 'px');
       }
     }
 
