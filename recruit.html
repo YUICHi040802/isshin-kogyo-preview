@@ -127,8 +127,34 @@
 
 <div class="weld-seam" aria-hidden="true"></div>
 
-<!-- STRENGTHS -->
+<!-- STRENGTHS
+     背景の大きな下向きの三角形で、見出し → タグ → ボタン → 下の「仕事の特徴」へ目線を流す。
+     画面に入ると、三角形の2本のふちが上の角から先端に向かって描かれ、先端が光る。 -->
 <section class="strengths reveal">
+  <div class="strengths-tri" aria-hidden="true">
+    <!-- 三角形の面 -->
+    <svg class="strengths-tri-fill" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="stTriFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/>
+          <stop offset="1" stop-color="#0ECD00" stop-opacity="0.16"/>
+        </linearGradient>
+      </defs>
+      <polygon points="0,0 100,0 50,100" fill="url(#stTriFill)"/>
+    </svg>
+    <!-- 三角形の2本のふち（上の角 → 先端へ描かれる） -->
+    <svg class="strengths-tri-edge" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="stTriEdge" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.06"/>
+          <stop offset="1" stop-color="#0ECD00" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,0 L50,100" stroke="url(#stTriEdge)" vector-effect="non-scaling-stroke"/>
+      <path d="M100,0 L50,100" stroke="url(#stTriEdge)" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="strengths-tri-tip"></span>
+  </div>
   <div class="strengths-left">
     <h2><span class="kanji">壱眞工業</span>はここが<span class="kanji">強い！</span></h2>
     <div class="strengths-tags">
