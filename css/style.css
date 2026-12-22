@@ -3527,6 +3527,11 @@ html.skip-opening .opening {
     padding: 70px 24px 150px;
     gap: 40px;
   }
+  /* ファーストビュー：左右の余白を24pxに（PCの左80px・右60pxのままだと文字が窮屈だった） */
+  .hero-copy {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
   .message {
     padding: 80px 24px 90px;
   }
