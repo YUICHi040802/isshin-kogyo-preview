@@ -2122,7 +2122,7 @@ body.menu-open {
 .page-hero--service { background-image: url("../img/about-yousetsu.webp"); }
 .page-hero--works   { background-image: url("../img/jarmoluk-welding-2819146_1920.webp"); }
 .page-hero--company { background-image: url("../img/hero-bg.webp"); }
-.page-hero--contact { background-image: url("../img/about-haikan.webp"); }
+.page-hero--contact { background-image: url("../img/contact-hero.webp"); }
 .page-hero--news    { background-image: url("../img/team-img.webp"); }
 @media (max-width: 900px) {
   .page-hero {
