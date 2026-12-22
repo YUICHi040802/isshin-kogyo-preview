@@ -2127,7 +2127,11 @@ body.menu-open {
   background-position: 85% center;
 }
 .page-hero--contact { background-image: url("../img/contact-hero.webp"); }
-.page-hero--news    { background-image: url("../img/team-img.webp"); }
+.page-hero--news {
+  background-image: url("../img/news-hero.webp");
+  /* メガホンが画像の右側にあるので、狭い画面では右寄りに合わせる（PCには影響なし） */
+  background-position: 80% center;
+}
 @media (max-width: 900px) {
   .page-hero {
     padding: 130px 24px 60px;
