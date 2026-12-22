@@ -2396,20 +2396,42 @@ body.menu-open {
 }
 
 /* ===== 採用情報 追加分 ===== */
+/* よくある質問：開くと高さがなめらかに伸び、左に緑の線・右の＋が回って－になる
+   （なめらかな開閉は main.js。JSが動かないときは普通に開閉する） */
 .faq {
   border-top: 1px solid #333;
 }
 .faq-item {
+  position: relative;
   border-bottom: 1px solid #333;
+  transition: background 0.5s var(--ease);
+}
+/* 開いている質問の左端の緑の線 */
+.faq-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #0ECD00;
+  box-shadow: 0 0 10px rgba(14, 205, 0, 0.6);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s var(--ease);
 }
 .faq-item summary {
   position: relative;
-  padding: 22px 48px 22px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 16px 22px 48px;
   color: #fff;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   list-style: none;
+  transition: color 0.3s;
 }
 .faq-item summary::-webkit-details-marker {
   display: none;
@@ -2417,31 +2439,129 @@ body.menu-open {
 .faq-item summary::before {
   content: "Q";
   position: absolute;
-  left: 4px;
-  top: 20px;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
   color: #0ECD00;
   font-family: "Noto Serif JP", serif;
   font-size: 18px;
   font-weight: 900;
 }
-.faq-item summary::after {
-  content: "+";
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #0ECD00;
-  font-size: 22px;
-  transition: transform 0.3s var(--ease);
+.faq-q {
+  flex: 1;
+  transition: transform 0.4s var(--ease);
 }
-.faq-item[open] summary::after {
-  transform: translateY(-50%) rotate(45deg);
+.faq-item summary:hover .faq-q {
+  transform: translateX(6px);
+}
+.faq-item summary:focus-visible {
+  outline: 2px solid #0ECD00;
+  outline-offset: -2px;
+}
+/* 右の丸いアイコン：＋ → 回転して － */
+.faq-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #444;
+  border-radius: 50%;
+  transition: transform 0.5s var(--ease), background 0.4s, border-color 0.4s;
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  background: #0ECD00;
+  transition: transform 0.5s var(--ease), background 0.4s;
+}
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+.faq-item summary:hover .faq-icon {
+  border-color: #0ECD00;
+}
+/* 答え */
+.faq-a {
+  overflow: hidden;
+}
+.faq-a-inner {
+  position: relative;
+  padding: 0 64px 26px 48px;
+}
+.faq-a-inner::before {
+  content: "A";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  color: #777;
+  font-family: "Noto Serif JP", serif;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.8;
 }
 .faq-item p {
-  padding: 0 16px 24px 40px;
-  color: #aaa;
+  color: #bbb;
   font-size: 16px;
   line-height: 2;
+}
+
+/* 開いている状態（main.js が .is-open を付ける。JSが無いときは [open] で同じ見た目に） */
+.faq-item.is-open,
+html:not(.js-reveal) .faq-item[open] {
+  background: rgba(14, 205, 0, 0.04);
+}
+.faq-item.is-open::before,
+html:not(.js-reveal) .faq-item[open]::before {
+  transform: scaleY(1);
+}
+.faq-item.is-open summary {
+  color: #0ECD00;
+}
+.faq-item.is-open .faq-icon,
+html:not(.js-reveal) .faq-item[open] .faq-icon {
+  transform: rotate(180deg);
+  background: #0ECD00;
+  border-color: #0ECD00;
+}
+.faq-item.is-open .faq-icon::before,
+.faq-item.is-open .faq-icon::after,
+html:not(.js-reveal) .faq-item[open] .faq-icon::before,
+html:not(.js-reveal) .faq-item[open] .faq-icon::after {
+  background: #000;
+}
+.faq-item.is-open .faq-icon::after,
+html:not(.js-reveal) .faq-item[open] .faq-icon::after {
+  transform: rotate(0deg);
+}
+/* 答えの文字は、開くと少し遅れて下から浮かび上がる */
+.faq-a-inner {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+}
+.faq-item.is-open .faq-a-inner,
+html:not(.js-reveal) .faq-item[open] .faq-a-inner {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+@media (max-width: 600px) {
+  .faq-item summary {
+    padding: 20px 8px 20px 40px;
+  }
+  .faq-item summary::before,
+  .faq-a-inner::before {
+    left: 10px;
+  }
+  .faq-a-inner {
+    padding: 0 16px 24px 40px;
+  }
 }
 
 /* ===== お問い合わせ ===== */

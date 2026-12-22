@@ -165,6 +165,9 @@
     }
 
     let pending = targets.slice();
+    // 最初の確認で全部が画面内に入っていた場合（短いページ・縦長の画面）でも
+    // エラーにならないよう、タイマーの入れ物を先に用意しておく
+    let safety = null;
 
     function check() {
       const vh = window.innerHeight;
@@ -180,7 +183,7 @@
       if (!pending.length) {
         window.removeEventListener('scroll', check);
         window.removeEventListener('resize', check);
-        clearInterval(safety);
+        if (safety) clearInterval(safety);
       }
     }
 
@@ -191,7 +194,7 @@
     // images loading and pushing content) move elements without firing
     // a scroll or resize event. A slow poll catches those too, and it
     // clears itself the moment nothing is left pending.
-    const safety = setInterval(check, 1000);
+    if (pending.length) safety = setInterval(check, 1000);
   })();
 
   /* ===== スクロールに合わせた動き（全ページ共通） =====
@@ -469,6 +472,55 @@
       update();
       if (items.every(function (it) { return it.classList.contains('is-lit'); })) clearInterval(safety);
     }, 1000);
+  })();
+
+  /* ===== よくある質問：なめらかに開閉する =====
+     <details> は本来一瞬で開閉するので、答えの高さを動かして開け閉めする。
+     見た目（緑の線・アイコン）は .is-open で切り替える。
+     動きを減らす設定では、ふつうの一瞬の開閉のまま（見た目だけ切り替える）。 */
+  (function () {
+    const items = document.querySelectorAll('.faq-item');
+    if (!items.length) return;
+    items.forEach(function (d) {
+      const sum = d.querySelector('summary');
+      const body = d.querySelector('.faq-a');
+      if (!sum || !body) return;
+      let anim = null;
+      d.classList.toggle('is-open', d.open);
+      // JSを使わない開閉（動きを減らす設定・ページ内検索で開いた場合など）にも見た目を合わせる
+      d.addEventListener('toggle', function () {
+        if (!anim) d.classList.toggle('is-open', d.open);
+      });
+      if (!canAnimate || !body.animate) return;
+
+      sum.addEventListener('click', function (e) {
+        e.preventDefault();
+        // 開閉の途中でもう一度押されたときは、今の高さから続ける
+        const from = anim ? body.offsetHeight : 0;
+        if (anim) anim.cancel();
+        const closing = d.classList.contains('is-open');
+        if (closing) {
+          d.classList.remove('is-open');
+          anim = body.animate([{ height: (from || body.offsetHeight) + 'px' }, { height: '0px' }],
+            { duration: 420, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+        } else {
+          d.open = true;
+          d.classList.add('is-open');
+          const to = body.scrollHeight;
+          anim = body.animate([{ height: (from && from < to ? from : 0) + 'px' }, { height: to + 'px' }],
+            { duration: 560, easing: 'cubic-bezier(0.16, 0.84, 0.44, 1)' });
+        }
+        // 動きが終わったら後片付け（終わりの合図が来ない環境もあるので、時間でも確実に行う）
+        const mine = anim;
+        const done = function () {
+          if (anim !== mine) return;
+          anim = null;
+          if (closing) d.open = false;
+        };
+        anim.onfinish = done;
+        setTimeout(done, (closing ? 420 : 560) + 80);
+      });
+    });
   })();
 
   /* ===== スマホ用メニュー（全ページ共通） ===== */
